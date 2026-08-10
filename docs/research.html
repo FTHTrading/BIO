@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · BIO</title>
+  <link rel="stylesheet" href="_ds/shell.css">
+  <link rel="stylesheet" href="_ds/layout.css">
+  <link rel="stylesheet" href="_ds/components.css">
+  <link rel="stylesheet" href="_ds/print.css">
+</head>
+<body data-bio-page="research">
+  <script src="_ds/nav.js"></script>
+
+  <main class="bio-main">
+    <h1>Research</h1>
+
+    <p>Numbered research protocols. Each has a formal statement of the question, the method, the real data, the aggregate result, and a reproduction script that a reader can run and expect byte-identical output. If a page on this site cites a finding, it traces back to a numbered protocol here.</p>
+
+    <div class="bio-callout bio-callout-tip">
+      <span class="bio-callout-label">Verification principle</span>
+      Every research claim on this site is reproducible by anyone with the wetware library and a Python interpreter. The protocol document names the exact seeds, config, and script. Running the script writes a CSV that anyone can compare against the CSV committed here. If they don't match, the substrate has changed and the protocol has been invalidated — this is by design.
+    </div>
+
+    <div class="bio-toc" role="navigation" aria-label="On this page">
+      <span class="bio-toc-label">On this page</span>
+      <ol>
+        <li><a href="#protocols">Published protocols</a></li>
+        <li><a href="#running">How to run any protocol</a></li>
+        <li><a href="#planned">Planned protocols</a></li>
+        <li><a href="#reading">How to read a protocol document</a></li>
+      </ol>
+    </div>
+
+    <h2 id="protocols">Published protocols</h2>
+
+    <div class="bio-status-board">
+      <div class="bio-status-item">
+        <div class="bio-status-item-label">
+          <span class="bio-badge bio-badge-real">PUBLISHED</span><br>
+          <small style="font-family: var(--bio-mono); font-size: 0.72rem; color: var(--bio-fg-muted);">v1.0 · 2026-08-10</small>
+        </div>
+        <div class="bio-status-item-body">
+          <strong>RESEARCH-PROTOCOL-001 · Substrate finding</strong>
+          <p>Does the BIO LIF+STDP simulator learn stimulus→response mapping on random 15% connectivity, above a shuffled-label null control? <strong>Verdict: NO STEERING.</strong> Median REAL − median NULL normalized signed movement = +0.0000 (threshold ±0.02). Reproducible via <a href="https://github.com/FTHTrading/BIO/blob/main/research/scripts/reproduce_substrate_finding.py"><code>research/scripts/reproduce_substrate_finding.py</code></a> in ~2 minutes.</p>
+          <p>
+            <a href="https://github.com/FTHTrading/BIO/blob/main/research/RESEARCH-PROTOCOL-001-substrate-finding.md">Protocol document</a> ·
+            <a href="https://github.com/FTHTrading/BIO/blob/main/research/data/run-log-2026-08-10.txt">Run log (verbatim stdout)</a> ·
+            <a href="https://github.com/FTHTrading/BIO/blob/main/research/data/substrate-finding-10seed-2026-08-10.csv">Data (CSV)</a> ·
+            <a href="https://github.com/FTHTrading/BIO/blob/main/research/scripts/reproduce_substrate_finding.py">Reproduction script</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Headline data from PROTOCOL-001</h3>
+
+    <div class="bio-kpi-row">
+      <div class="bio-kpi">
+        <div class="bio-kpi-label">REAL (median)</div>
+        <div class="bio-kpi-value bio-kpi-real">+0.0005</div>
+        <div class="bio-kpi-caption">normalized signed movement, n=10 seeds</div>
+      </div>
+      <div class="bio-kpi">
+        <div class="bio-kpi-label">NULL (median)</div>
+        <div class="bio-kpi-value bio-kpi-null">+0.0005</div>
+        <div class="bio-kpi-caption">shuffled-label control, n=10 seeds</div>
+      </div>
+      <div class="bio-kpi">
+        <div class="bio-kpi-label">Δ REAL − NULL</div>
+        <div class="bio-kpi-value">+0.0000</div>
+        <div class="bio-kpi-caption">within ±0.02 threshold → NO STEERING</div>
+      </div>
+    </div>
+
+    <p>Six of ten seeds (7, 17, 19, 23, 37, 41) produce byte-identical REAL and NULL outputs — all seeds where total activity Δ &lt; ±12 spikes (network barely moves; REAL and NULL are both effective no-ops). Four seeds (11, 13, 29, 31) show ~50-spike activity decay and REAL/NULL divergence; on those, NULL wins 3 of 4 by normalized-signed-movement magnitude. Real training does not produce class-appropriate steering above what random labels produce.</p>
+
+    <h2 id="running">How to run any protocol</h2>
+
+    <p>All protocols follow the same discipline: one script, one CSV output, one verifiable stdout. Reproduction is a first-class deliverable, not an afterthought.</p>
+
+    <pre><code>git clone https://github.com/FTHTrading/BIO.git
+cd BIO
+
+# Point at your wetware library src/ (or pip install it)
+export PYTHONPATH=/path/to/wetware/src
+
+# Run the protocol you're interested in
+python research/scripts/reproduce_substrate_finding.py</code></pre>
+
+    <p>Expected: stdout matches the committed run log byte-for-byte (modulo timestamps), and a new CSV appears in <code>research/data/</code>. Compare against the committed CSV — if they don't match, the substrate has changed and the finding is invalidated. That is the protocol working correctly; do not "fix" the script to match. Issue a follow-up protocol capturing the new evidence.</p>
+
+    <h2 id="planned">Planned protocols</h2>
+
+    <div class="bio-status-board">
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-planned">PLANNED</span></div>
+        <div class="bio-status-item-body">
+          <strong>RESEARCH-PROTOCOL-002 · BindsNET as controlled comparison</strong>
+          Same stimulus set, same 10 seeds, same measurement — executed against a <a href="https://bindsnet-docs.readthedocs.io/" rel="noopener">BindsNET</a>-backed SNN (PyTorch, gradient-trained) as a third <code>WetwareBackend</code> implementation on the same random 15% topology. Answers whether PROTOCOL-001's NO STEERING verdict is a substrate limitation or a FEP+STDP-trainer limitation.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-planned">PLANNED</span></div>
+        <div class="bio-status-item-body">
+          <strong>RESEARCH-PROTOCOL-003 · Curated topology under FEP+STDP</strong>
+          Same trainer, same seeds, same measurement — executed against a <code>Dish</code> variant with spatially-structured connectivity where nearby input electrodes preferentially connect to nearby output electrodes. Answers whether the FEP+STDP loop can learn under any topology on this substrate.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-planned">PLANNED</span></div>
+        <div class="bio-status-item-body">
+          <strong>RESEARCH-PROTOCOL-010 · Real biological execution (contingent on hardware)</strong>
+          Same protocol shape executed against a real biological backend via <code>CorticalShim</code> — Cortical Labs CL1 (bench-local) or FinalSpark (cloud organoid). Contingent on hardware access, plus the SIMULATED/CLOUD/PHYSICAL mode-flag surfacing and tier-ceiling gates listed on the <a href="status.html">Status</a> page.
+        </div>
+      </div>
+    </div>
+
+    <h2 id="reading">How to read a protocol document</h2>
+
+    <p>Every protocol document has nine sections in the same order. The shape is not decorative — each section closes off a class of "but is this really what you found?" question.</p>
+
+    <table>
+      <thead><tr><th>§</th><th>Section</th><th>What it closes</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Research question</td><td>Scope. What the protocol does and doesn't answer.</td></tr>
+        <tr><td>2</td><td>Hypothesis (H0 / H1) with threshold</td><td>What evidence would change the answer. Named up front so it can't be moved after the run.</td></tr>
+        <tr><td>3</td><td>Method (substrate, trainer, stimulus, measurement, null, seeds)</td><td>Anyone can re-run.</td></tr>
+        <tr><td>4</td><td>Results — per-seed table + aggregate + verdict</td><td>The bytes.</td></tr>
+        <tr><td>5</td><td>Discussion — what the finding does and does NOT claim</td><td>Extrapolation boundaries. Anti-marketing frame.</td></tr>
+        <tr><td>6</td><td>Reproduction protocol</td><td>How to run + how to verify.</td></tr>
+        <tr><td>7</td><td>Next steps</td><td>What questions this leaves open.</td></tr>
+        <tr><td>8</td><td>Version history</td><td>When claims changed and why.</td></tr>
+        <tr><td>9</td><td>Attribution</td><td>Operator, host, license.</td></tr>
+      </tbody>
+    </table>
+
+    <p>If a page on this site cites something that isn't in a protocol here, it's marketing, not research — and it should be flagged.</p>
+  </main>
+</body>
+</html>

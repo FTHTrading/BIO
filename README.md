@@ -18,16 +18,17 @@ Operated by **UnyKorn LLC** (WY). Hosted under the `FTHTrading` GitHub organizat
 ## Table of contents
 
 1. [Status — what is real vs simulated vs next](#status)
-2. [What this is](#what-this-is)
-3. [What this is not](#what-this-is-not)
-4. [Architecture](#architecture)
-5. [The substrate finding](#the-substrate-finding)
-6. [Test discipline](#test-discipline)
-7. [Landscape](#landscape)
-8. [Roadmap](#roadmap)
-9. [Repository layout](#repository-layout)
-10. [Getting started](#getting-started)
-11. [Attribution & scope](#attribution--scope)
+2. [Research — numbered protocols with real data](#research)
+3. [What this is](#what-this-is)
+4. [What this is not](#what-this-is-not)
+5. [Architecture](#architecture)
+6. [The substrate finding](#the-substrate-finding)
+7. [Test discipline](#test-discipline)
+8. [Landscape](#landscape)
+9. [Roadmap](#roadmap)
+10. [Repository layout](#repository-layout)
+11. [Getting started](#getting-started)
+12. [Attribution & scope](#attribution--scope)
 
 ---
 
@@ -42,6 +43,22 @@ Full scorecard — what is real vs simulated vs next: **[fthtrading.github.io/BI
 | **SHAPE** | Class / interface / plan exists but has never been bound | `CorticalShim` binding to cl-sdk (raises helpful error when cl-sdk absent), FinalSpark REST integration, SIMULATED/CLOUD/PHYSICAL mode-flag surfacing |
 | **PLANNED** | Commitment with a named trigger | BindsNET backend, curated topology, FinalSpark integration (behind mode-flag + tier-ceiling + receipts gates), CL1 integration when hardware arrives |
 | **SCOPED OUT** | Deliberately not addressed | Brian 2 / NEST / NEURON simulators, OpenBCI or BCI hardware, product wrapping / SaaS packaging |
+
+---
+
+## Research
+
+Numbered research protocols with real data and reproduction scripts. Every finding on this site traces back to a protocol here. Full index: **[fthtrading.github.io/BIO/research.html](https://fthtrading.github.io/BIO/research.html)**.
+
+Published:
+
+| ID | Title | Verdict | Reproduce |
+| --- | --- | --- | --- |
+| [001](research/RESEARCH-PROTOCOL-001-substrate-finding.md) | Substrate finding — LIF+STDP on random topology, real vs shuffled-label null (v1.0, 2026-08-10) | **NO STEERING** (median REAL − median NULL = +0.0000) | [`research/scripts/reproduce_substrate_finding.py`](research/scripts/reproduce_substrate_finding.py) · [run log](research/data/run-log-2026-08-10.txt) · [CSV](research/data/substrate-finding-10seed-2026-08-10.csv) |
+
+Planned: 002 (BindsNET as controlled comparison), 003 (curated topology), 010 (real biological execution via CorticalShim — contingent on hardware).
+
+**Reproduction is a first-class deliverable, not an afterthought.** Every published protocol ships with a standalone Python script that produces byte-identical stdout (modulo timestamps) to a committed run log, plus a machine-readable CSV that anyone can diff against the committed data. If a diff appears, the substrate has changed and the protocol has been invalidated — that is the protocol working correctly; issue a follow-up (`NNN-a`) rather than "fix" the script.
 
 ---
 
