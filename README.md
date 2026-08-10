@@ -52,11 +52,24 @@ Numbered research protocols with real data and reproduction scripts. Every findi
 
 Published:
 
-| ID | Title | Verdict | Reproduce |
-| --- | --- | --- | --- |
-| [001](research/RESEARCH-PROTOCOL-001-substrate-finding.md) | Substrate finding — LIF+STDP on random topology, real vs shuffled-label null (v1.0, 2026-08-10) | **NO STEERING** (median REAL − median NULL = +0.0000) | [`research/scripts/reproduce_substrate_finding.py`](research/scripts/reproduce_substrate_finding.py) · [run log](research/data/run-log-2026-08-10.txt) · [CSV](research/data/substrate-finding-10seed-2026-08-10.csv) |
+| ID | Title | Version | Verdict | Reproduce |
+| --- | --- | --- | --- | --- |
+| [001](research/RESEARCH-PROTOCOL-001-substrate-finding.md) | Substrate finding — LIF+STDP on random topology, real vs shuffled-label null | v1.0 · 2026-08-10 | **NO STEERING** (median REAL − median NULL = +0.0000) | [`reproduce_substrate_finding.py`](research/scripts/reproduce_substrate_finding.py) · [run log](research/data/run-log-2026-08-10.txt) · [CSV](research/data/substrate-finding-10seed-2026-08-10.csv) |
 
-Planned: 002 (BindsNET as controlled comparison), 003 (curated topology), 010 (real biological execution via CorticalShim — contingent on hardware).
+Design-published (not yet run):
+
+| ID | Title | Version | Blocker |
+| --- | --- | --- | --- |
+| [002](research/RESEARCH-PROTOCOL-002-bindsnet-controlled-comparison.md) | BindsNET (gradient-SNN) controlled comparison | v0.1 · 2026-08-10 | BindsNET on PyPI imports removed `torch._six` symbol; pivot to in-house `wetware.gradient_snn` |
+| [003](research/RESEARCH-PROTOCOL-003-curated-topology.md) | Curated topology under FEP+STDP | v0.1 · 2026-08-10 | Requires `DishConfig.topology = "spatial"` param in wetware |
+| [010](research/RESEARCH-PROTOCOL-010-real-biological-execution.md) | Real biological execution via CorticalShim (CL1 / FinalSpark) | v0.1 · 2026-08-10 | Hardware access + Batch 2 gates (mode flag surfacing, tier ceiling, receipts) |
+
+Series infrastructure:
+
+- [`research/README.md`](research/README.md) — layout · convention · how to run
+- [`research/DATA-DICTIONARY.md`](research/DATA-DICTIONARY.md) — every CSV column defined
+- [`research/CHANGELOG.md`](research/CHANGELOG.md) — chronological log of publications, revisions, retractions
+- [`CITATION.cff`](CITATION.cff) — citation metadata; enables GitHub "Cite this repository"
 
 **Reproduction is a first-class deliverable, not an afterthought.** Every published protocol ships with a standalone Python script that produces byte-identical stdout (modulo timestamps) to a committed run log, plus a machine-readable CSV that anyone can diff against the committed data. If a diff appears, the substrate has changed and the protocol has been invalidated — that is the protocol working correctly; issue a follow-up (`NNN-a`) rather than "fix" the script.
 

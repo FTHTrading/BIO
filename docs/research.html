@@ -28,7 +28,7 @@
       <ol>
         <li><a href="#protocols">Published protocols</a></li>
         <li><a href="#running">How to run any protocol</a></li>
-        <li><a href="#planned">Planned protocols</a></li>
+        <li><a href="#planned">Design-published protocols</a></li>
         <li><a href="#reading">How to read a protocol document</a></li>
       </ol>
     </div>
@@ -91,33 +91,59 @@ python research/scripts/reproduce_substrate_finding.py</code></pre>
 
     <p>Expected: stdout matches the committed run log byte-for-byte (modulo timestamps), and a new CSV appears in <code>research/data/</code>. Compare against the committed CSV — if they don't match, the substrate has changed and the finding is invalidated. That is the protocol working correctly; do not "fix" the script to match. Issue a follow-up protocol capturing the new evidence.</p>
 
-    <h2 id="planned">Planned protocols</h2>
+    <h2 id="planned">Design-published protocols</h2>
+
+    <p>Design docs published; not yet executed. Each names its dependencies, its expected verdict criteria, and what will need to be true before v1.0 can ship.</p>
 
     <div class="bio-status-board">
       <div class="bio-status-item">
-        <div class="bio-status-item-label"><span class="bio-badge bio-badge-planned">PLANNED</span></div>
+        <div class="bio-status-item-label">
+          <span class="bio-badge bio-badge-shape">DESIGN v0.1</span><br>
+          <small style="font-family: var(--bio-mono); font-size: 0.72rem; color: var(--bio-fg-muted);">2026-08-10</small>
+        </div>
         <div class="bio-status-item-body">
-          <strong>RESEARCH-PROTOCOL-002 · BindsNET as controlled comparison</strong>
-          Same stimulus set, same 10 seeds, same measurement — executed against a <a href="https://bindsnet-docs.readthedocs.io/" rel="noopener">BindsNET</a>-backed SNN (PyTorch, gradient-trained) as a third <code>WetwareBackend</code> implementation on the same random 15% topology. Answers whether PROTOCOL-001's NO STEERING verdict is a substrate limitation or a FEP+STDP-trainer limitation.
+          <strong>RESEARCH-PROTOCOL-002 · BindsNET (gradient-SNN) controlled comparison</strong>
+          <p>Same stimulus set, same 10 seeds, same measurement — executed against a gradient-trained SNN on the same random 15% topology. Answers: is PROTOCOL-001's NO STEERING verdict a substrate limitation or a FEP+STDP-trainer limitation?</p>
+          <p><strong>Known blocker</strong>: <a href="https://bindsnet-docs.readthedocs.io/" rel="noopener">BindsNET</a> on PyPI imports <code>torch._six</code>, removed from PyTorch ≥ 1.11. Design recommends pivoting to an in-house minimal gradient-SNN trainer at <code>wetware.gradient_snn</code> to remove the third-party maintenance risk.</p>
+          <p><a href="https://github.com/FTHTrading/BIO/blob/main/research/RESEARCH-PROTOCOL-002-bindsnet-controlled-comparison.md">Design document</a></p>
         </div>
       </div>
 
       <div class="bio-status-item">
-        <div class="bio-status-item-label"><span class="bio-badge bio-badge-planned">PLANNED</span></div>
+        <div class="bio-status-item-label">
+          <span class="bio-badge bio-badge-shape">DESIGN v0.1</span><br>
+          <small style="font-family: var(--bio-mono); font-size: 0.72rem; color: var(--bio-fg-muted);">2026-08-10</small>
+        </div>
         <div class="bio-status-item-body">
           <strong>RESEARCH-PROTOCOL-003 · Curated topology under FEP+STDP</strong>
-          Same trainer, same seeds, same measurement — executed against a <code>Dish</code> variant with spatially-structured connectivity where nearby input electrodes preferentially connect to nearby output electrodes. Answers whether the FEP+STDP loop can learn under any topology on this substrate.
+          <p>Same trainer, same seeds, same measurement — executed against a <code>Dish</code> variant with spatially-structured connectivity (nearby input electrodes preferentially wire to nearby output electrodes). Answers: can the FEP+STDP loop learn under any topology on this substrate?</p>
+          <p><strong>Requires</strong>: adding <code>DishConfig.topology = "spatial"</code> parameter to the wetware library. Two-phase run: Phase A replicates PROTOCOL-001 as sanity check, Phase B runs with spatial topology.</p>
+          <p><a href="https://github.com/FTHTrading/BIO/blob/main/research/RESEARCH-PROTOCOL-003-curated-topology.md">Design document</a></p>
         </div>
       </div>
 
       <div class="bio-status-item">
-        <div class="bio-status-item-label"><span class="bio-badge bio-badge-planned">PLANNED</span></div>
+        <div class="bio-status-item-label">
+          <span class="bio-badge bio-badge-gated">DESIGN v0.1 · GATED</span><br>
+          <small style="font-family: var(--bio-mono); font-size: 0.72rem; color: var(--bio-fg-muted);">2026-08-10</small>
+        </div>
         <div class="bio-status-item-body">
-          <strong>RESEARCH-PROTOCOL-010 · Real biological execution (contingent on hardware)</strong>
-          Same protocol shape executed against a real biological backend via <code>CorticalShim</code> — Cortical Labs CL1 (bench-local) or FinalSpark (cloud organoid). Contingent on hardware access, plus the SIMULATED/CLOUD/PHYSICAL mode-flag surfacing and tier-ceiling gates listed on the <a href="status.html">Status</a> page.
+          <strong>RESEARCH-PROTOCOL-010 · Real biological execution (CorticalShim → CL1 or FinalSpark)</strong>
+          <p>Same protocol shape executed against a real biological backend — Cortical Labs CL1 (bench-local) or FinalSpark (cloud organoid). If steers: replicates Kagan et al. 2022 DishBrain result on the BIO measurement framework.</p>
+          <p><strong>Gated on</strong>: hardware access + SIMULATED/CLOUD/PHYSICAL mode-flag surfacing in every response payload AND every UI panel + tier ceiling on estate data + per-request receipts. All four gates must be met before this protocol runs.</p>
+          <p><a href="https://github.com/FTHTrading/BIO/blob/main/research/RESEARCH-PROTOCOL-010-real-biological-execution.md">Design document</a></p>
         </div>
       </div>
     </div>
+
+    <h3>Series infrastructure</h3>
+
+    <ul>
+      <li><a href="https://github.com/FTHTrading/BIO/blob/main/research/README.md"><strong>Research README</strong></a> — layout + convention + how to run</li>
+      <li><a href="https://github.com/FTHTrading/BIO/blob/main/research/DATA-DICTIONARY.md"><strong>Data dictionary</strong></a> — every CSV column defined; how to read a row correctly</li>
+      <li><a href="https://github.com/FTHTrading/BIO/blob/main/research/CHANGELOG.md"><strong>Changelog</strong></a> — chronological log of protocol publications, revisions, retractions</li>
+      <li><a href="https://github.com/FTHTrading/BIO/blob/main/CITATION.cff"><strong>CITATION.cff</strong></a> — proper attribution metadata; enables "Cite this repository" on GitHub</li>
+    </ul>
 
     <h2 id="reading">How to read a protocol document</h2>
 

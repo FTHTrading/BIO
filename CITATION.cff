@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+title: "BIO — substrate-honest biological computing"
+abstract: >-
+  A closed-loop stimulate/read/train interface shaped like the Cortical Labs
+  cl-sdk, running against a local leaky-integrate-and-fire (LIF) neural culture
+  simulator by default, with a single swap-point that binds to real biological
+  hardware (Cortical Labs CL1, FinalSpark cloud, or future backends). Includes
+  numbered research protocols with published findings, reproduction scripts,
+  and verbatim run logs.
+authors:
+  - name: "UnyKorn LLC"
+    address: "Wyoming, USA"
+    website: "https://github.com/FTHTrading/BIO"
+type: software
+license: MIT
+repository-code: "https://github.com/FTHTrading/BIO"
+url: "https://fthtrading.github.io/BIO/"
+version: "0.1"
+date-released: "2026-08-10"
+keywords:
+  - biological computing
+  - LIF neurons
+  - STDP
+  - Free Energy Principle
+  - Cortical Labs
+  - FinalSpark
+  - DishBrain
+  - spiking neural networks
+  - substrate honesty
+  - null discriminator
+  - closed-loop learning
+references:
+  - type: article
+    authors:
+      - family-names: "Kagan"
+        given-names: "Brett J."
+      - family-names: "Kitchen"
+        given-names: "Andy C."
+      - family-names: "Tran"
+        given-names: "Nhi T."
+    title: "In vitro neurons learn and exhibit sentience when embodied in a simulated game-world"
+    journal: "Neuron"
+    year: 2022
+    volume: 110
+    doi: "10.1016/j.neuron.2022.09.001"
+    notes: "The DishBrain paper — Free Energy Principle applied to cortical cultures playing Pong. BIO's FreeEnergyTrainer implements the same reward-vs-chaos feedback paradigm."
+preferred-citation:
+  type: software
+  title: "BIO — substrate-honest biological computing"
+  authors:
+    - name: "UnyKorn LLC"
+  year: 2026
+  url: "https://github.com/FTHTrading/BIO"
+  license: MIT
