@@ -4,31 +4,50 @@
 
 @import url('tokens.css');
 
+/* Headings stay serif — that's where the "lab paper" character lives.
+   Body switched to sans-serif because Georgia at body size on cream
+   backgrounds is too anemic to read on many screens. */
 .bio-main h1, .bio-main h2, .bio-main h3, .bio-main h4 {
-  font-family: var(--bio-body-serif);
+  font-family: var(--bio-heading-serif);
   color: var(--bio-fg);
   line-height: var(--bio-lh-tight);
-  margin-top: 2.2rem;
-  margin-bottom: 0.7rem;
+  margin-top: 2.4rem;
+  margin-bottom: 0.75rem;
 }
 .bio-main h1 {
-  font-size: 2.15rem;
+  font-size: 2.35rem;
+  font-weight: 700;
   margin-top: 0.4rem;
   padding-bottom: 0.6rem;
   border-bottom: 3px solid var(--bio-spike);
   display: inline-block;
+  color: var(--bio-fg);
 }
 .bio-main h2 {
-  font-size: 1.55rem;
+  font-size: 1.7rem;
+  font-weight: 700;
   border-left: 4px solid var(--bio-teal);
-  padding-left: 0.7rem;
+  padding-left: 0.8rem;
+  color: var(--bio-fg);
 }
-.bio-main h3 { font-size: 1.2rem; color: var(--bio-teal-2); }
-.bio-main h4 { font-size: 1.02rem; color: var(--bio-soma-2); text-transform: uppercase; letter-spacing: 0.06em; }
+.bio-main h3 { font-size: 1.28rem; font-weight: 600; color: var(--bio-teal-2); }
+.bio-main h4 {
+  font-family: var(--bio-ui-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bio-soma-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
 
-.bio-main p, .bio-main li { font-size: 1.02rem; }
+.bio-main p, .bio-main li {
+  font-family: var(--bio-body-sans);
+  font-size: 1.02rem;
+  font-weight: 400;
+  color: var(--bio-fg);              /* was inheriting; explicit for panel backgrounds */
+}
 .bio-main p { margin: 1rem 0; }
-.bio-main strong { color: var(--bio-fg); font-weight: 700; }
+.bio-main strong { color: var(--bio-fg); font-weight: 600; }
 .bio-main em { font-style: italic; color: var(--bio-soma-2); }
 
 .bio-main a {
@@ -69,12 +88,14 @@
 
 .bio-main blockquote {
   margin: 1.4rem 0;
-  padding: 0.4rem 1.2rem;
+  padding: 0.6rem 1.2rem;
   border-left: 4px solid var(--bio-teal);
   background: var(--bio-bg-panel);
   color: var(--bio-fg);
   font-style: italic;
+  font-family: var(--bio-body-sans);
 }
+.bio-main blockquote p { color: var(--bio-fg); }
 
 .bio-main ul, .bio-main ol { padding-left: 1.4rem; }
 .bio-main li { margin: 0.35rem 0; }

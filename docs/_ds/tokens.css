@@ -22,31 +22,38 @@
   --bio-deep:       #0F1B2D;
   --bio-deep-2:     #1D2C43;
   --bio-deep-3:     #2E4362;
-  --bio-spike:      #E85D1F;
-  --bio-spike-2:    #C24812;
-  --bio-teal:       #2F6F70;
-  --bio-teal-2:     #235557;
-  --bio-soma:       #6B6864;
-  --bio-soma-2:     #3D3B38;
-  --bio-jade:       #4B8F6F;
-  --bio-red:        #B03032;
-  --bio-amber:      #C08A2E;
-  --bio-plum:       #6E3B7A;   /* internal-marker / important */
+  --bio-spike:      #C4491A;      /* was #E85D1F — darker for AA contrast on cream */
+  --bio-spike-2:    #A63C11;
+  --bio-teal:       #245858;      /* was #2F6F70 */
+  --bio-teal-2:     #1A4142;
+  --bio-soma:       #4A4844;      /* was #6B6864 — darker muted grey, AA on cream */
+  --bio-soma-2:     #2E2C29;
+  --bio-jade:       #34745A;
+  --bio-red:        #8A2426;
+  --bio-amber:      #8A6218;
+  --bio-plum:       #56305E;
 
-  --bio-fg:         var(--bio-deep);
+  --bio-fg:         #0A1220;      /* near-black, was #0F1B2D — max contrast on cream */
   --bio-fg-muted:   var(--bio-soma);
   --bio-bg:         var(--bio-bone);
   --bio-bg-panel:   var(--bio-bone-2);
   --bio-bg-panel-2: var(--bio-bone-3);
-  --bio-line:       rgba(15, 27, 45, 0.14);
-  --bio-line-2:     rgba(15, 27, 45, 0.28);
+  --bio-line:       rgba(10, 18, 32, 0.18);
+  --bio-line-2:     rgba(10, 18, 32, 0.32);
 
-  --bio-body-serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
-  --bio-ui-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Body switched to modern sans-serif — Georgia serif at body size on light
+     backgrounds reads anemic. Headings stay serif (see --bio-heading-serif)
+     so the lab-paper character is preserved where it doesn't cost legibility. */
+  --bio-body-sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Variable Text', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bio-heading-serif: Georgia, 'Iowan Old Style', 'Charter', 'Times New Roman', serif;
+  --bio-ui-sans:    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
   --bio-mono:       'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
 
-  --bio-lh-body:    1.55;
+  --bio-lh-body:    1.6;
   --bio-lh-tight:   1.25;
+
+  /* legacy alias so existing rules that referenced --bio-body-serif still resolve */
+  --bio-body-serif: var(--bio-body-sans);
 
   --bio-rad-sm:     4px;
   --bio-rad-md:     8px;

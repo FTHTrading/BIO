@@ -14,9 +14,14 @@
   border-left: 4px solid var(--bio-teal);
   background: var(--bio-bg-panel);
   color: var(--bio-fg);
-  font-size: 0.96rem;
-  line-height: 1.5;
+  font-family: var(--bio-body-sans);
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.55;
 }
+.bio-callout strong, .bio-callout em { color: var(--bio-fg); }
+.bio-callout p { color: var(--bio-fg); margin: 0.5rem 0; }
+.bio-callout code { background: var(--bio-bg-panel-2); color: var(--bio-fg); }
 .bio-callout .bio-callout-label {
   display: inline-block;
   font-family: var(--bio-ui-sans);
@@ -77,12 +82,13 @@
   padding: 1rem 1.2rem;
   border-radius: var(--bio-rad-md);
   font-family: var(--bio-ui-sans);
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   margin: 1.6rem 0 2.2rem;
+  color: var(--bio-fg);
 }
 .bio-toc-label {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -90,8 +96,8 @@
   margin-bottom: 0.4rem;
 }
 .bio-toc ol { margin: 0; padding-left: 1.2rem; }
-.bio-toc li { margin: 0.22rem 0; }
-.bio-toc a { color: var(--bio-fg); text-decoration: none; border-bottom: 1px dotted var(--bio-line-2); }
+.bio-toc li { margin: 0.28rem 0; color: var(--bio-fg); font-family: var(--bio-ui-sans); font-size: 0.95rem; }
+.bio-toc a { color: var(--bio-fg); text-decoration: none; border-bottom: 1px dotted var(--bio-line-2); font-weight: 500; }
 .bio-toc a:hover { color: var(--bio-spike); border-bottom-color: var(--bio-spike); }
 
 /* ---- cards (for the module grid on architecture page) --------------- */
@@ -118,11 +124,18 @@
 
 .bio-card h3 {
   margin: 0 0 0.5rem 0;
-  font-family: var(--bio-body-serif);
-  font-size: 1.05rem;
-  color: var(--bio-deep);
+  font-family: var(--bio-heading-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--bio-fg);
 }
-.bio-card p { margin: 0.35rem 0; font-size: 0.92rem; color: var(--bio-soma-2); }
+.bio-card p {
+  margin: 0.35rem 0;
+  font-family: var(--bio-body-sans);
+  font-size: 0.94rem;
+  color: var(--bio-soma-2);     /* now #2E2C29 — much darker than before */
+  font-weight: 400;
+}
 
 /* ---- KPI / metric strip (numeric findings) ------------------------- */
 
@@ -154,5 +167,12 @@
   font-weight: 700;
   color: #F7F5EE;
 }
-.bio-kpi-value.bio-kpi-null { color: var(--bio-amber); }
-.bio-kpi-value.bio-kpi-real { color: var(--bio-spike); }
+.bio-kpi-value.bio-kpi-null { color: #FFC069; }         /* readable amber on navy */
+.bio-kpi-value.bio-kpi-real { color: #FF8449; }         /* readable spike on navy */
+.bio-kpi-caption {
+  font-family: var(--bio-ui-sans);
+  font-size: 0.78rem;
+  color: rgba(247, 245, 238, 0.88);
+  margin-top: 0.3rem;
+  line-height: 1.35;
+}
