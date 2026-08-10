@@ -1,0 +1,74 @@
+/**
+ * _ds/tokens.css — BIO design system tokens.
+ *
+ * Colour palette echoes the biology it describes:
+ *   - dish-bone      #F7F5EE   nutrient-medium background
+ *   - deep-neural    #0F1B2D   membrane potential at rest
+ *   - spike-fire     #E85D1F   action-potential / accent (the moment a neuron fires)
+ *   - electrode-teal #2F6F70   copper-oxide electrode / secondary
+ *   - soma-grey      #6B6864   neuron cell body / muted text
+ *   - synaptic-jade  #4B8F6F   validated / green-callout
+ *   - refractory-red #B03032   warning / red-callout
+ *   - trace-amber    #C08A2E   in-progress / caution
+ *
+ * Type: Georgia body for readability at long form, Inter/system for UI chrome,
+ * JetBrains Mono / Consolas for code.
+ */
+
+:root {
+  --bio-bone:       #F7F5EE;
+  --bio-bone-2:     #EEEBE0;
+  --bio-bone-3:     #E6E1D2;
+  --bio-deep:       #0F1B2D;
+  --bio-deep-2:     #1D2C43;
+  --bio-deep-3:     #2E4362;
+  --bio-spike:      #E85D1F;
+  --bio-spike-2:    #C24812;
+  --bio-teal:       #2F6F70;
+  --bio-teal-2:     #235557;
+  --bio-soma:       #6B6864;
+  --bio-soma-2:     #3D3B38;
+  --bio-jade:       #4B8F6F;
+  --bio-red:        #B03032;
+  --bio-amber:      #C08A2E;
+  --bio-plum:       #6E3B7A;   /* internal-marker / important */
+
+  --bio-fg:         var(--bio-deep);
+  --bio-fg-muted:   var(--bio-soma);
+  --bio-bg:         var(--bio-bone);
+  --bio-bg-panel:   var(--bio-bone-2);
+  --bio-bg-panel-2: var(--bio-bone-3);
+  --bio-line:       rgba(15, 27, 45, 0.14);
+  --bio-line-2:     rgba(15, 27, 45, 0.28);
+
+  --bio-body-serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --bio-ui-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bio-mono:       'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+
+  --bio-lh-body:    1.55;
+  --bio-lh-tight:   1.25;
+
+  --bio-rad-sm:     4px;
+  --bio-rad-md:     8px;
+  --bio-rad-lg:     14px;
+
+  --bio-shadow-sm:  0 1px 2px rgba(15, 27, 45, 0.06);
+  --bio-shadow-md:  0 3px 12px rgba(15, 27, 45, 0.10);
+  --bio-shadow-lg:  0 12px 32px rgba(15, 27, 45, 0.16);
+}
+
+/* dark colour scheme — inverts panel + text, keeps accents */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bio-fg:         #E9E5D8;
+    --bio-fg-muted:   #B7B2A4;
+    --bio-bg:         #0A1220;
+    --bio-bg-panel:   #101C30;
+    --bio-bg-panel-2: #172641;
+    --bio-line:       rgba(233, 229, 216, 0.14);
+    --bio-line-2:     rgba(233, 229, 216, 0.28);
+    --bio-deep:       #E9E5D8;
+    --bio-deep-2:     #C7C1B0;
+    --bio-deep-3:     #9C978A;
+  }
+}

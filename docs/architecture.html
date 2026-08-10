@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture · BIO</title>
+  <link rel="stylesheet" href="_ds/shell.css">
+  <link rel="stylesheet" href="_ds/layout.css">
+  <link rel="stylesheet" href="_ds/components.css">
+  <link rel="stylesheet" href="_ds/print.css">
+</head>
+<body data-bio-page="architecture">
+  <script src="_ds/nav.js"></script>
+
+  <main class="bio-main">
+    <h1>Architecture</h1>
+
+    <p>Five modules, one Protocol, one swap-point. The whole point is that the caller never knows whether they are talking to silicon or biology.</p>
+
+    <div class="bio-toc" role="navigation" aria-label="On this page">
+      <span class="bio-toc-label">On this page</span>
+      <ol>
+        <li><a href="#stack">The stack</a></li>
+        <li><a href="#dish">Dish · LIF + STDP</a></li>
+        <li><a href="#harness">Harness · closed-loop I/O</a></li>
+        <li><a href="#fep">FreeEnergyTrainer · reward + punishment</a></li>
+        <li><a href="#router">Router · silicon vs wetware</a></li>
+        <li><a href="#shim">CorticalShim · the swap-point</a></li>
+        <li><a href="#persistence">Persistence · save / load</a></li>
+        <li><a href="#modes">Mode flag · SIMULATED / CLOUD / PHYSICAL</a></li>
+      </ol>
+    </div>
+
+    <h2 id="stack">The stack</h2>
+
+    <pre><code>                    ┌─────────────────────────────┐
+                    │   Task Router (silicon vs.  │
+                    │   wetware, deterministic)   │
+                    └──────────────┬──────────────┘
+                                   │
+                    ┌──────────────┴──────────────┐
+                    │        Harness API          │
+                    │  stimulate() · read() · fit │
+                    └──────────────┬──────────────┘
+                                   │
+                       ┌───────────┴───────────┐
+                       │     CorticalShim      │
+                       │  (single swap-point)  │
+                       └─────┬───────────┬─────┘
+                             │           │
+                     ┌───────┴──┐     ┌──┴─────────────────┐
+                     │  Dish    │     │  Real biological   │
+                     │ (LIF+    │     │  backend           │
+                     │  STDP)   │     │  (CL1 / FinalSpark │
+                     └──────────┘     │   / future)        │
+                                      └────────────────────┘</code></pre>
+
+    <p>Every backend implements the same <code>WetwareBackend</code> Protocol — three methods and a snapshot:</p>
+
+    <pre><code>class WetwareBackend(Protocol):
+    def stimulate(self, electrode_currents: np.ndarray, duration_ms: float) -> None: ...
+    def read_spikes(self) -> np.ndarray: ...
+    def snapshot(self) -> dict: ...</code></pre>
+
+    <h2 id="dish">Dish · LIF + STDP</h2>
+
+    <p>A grid of leaky-integrate-and-fire neurons. Each neuron integrates input current with a membrane time constant, leaks toward resting potential, fires when it crosses threshold, then enters a brief refractory period. Weights update via spike-timing-dependent plasticity — pre-then-post spike pairs potentiate (LTP), post-then-pre depress (LTD).</p>
+
+    <div class="bio-callout bio-callout-note">
+      <span class="bio-callout-label">Dale's principle</span>
+      Each neuron is either purely excitatory or purely inhibitory (default 85% / 15% split). The sign travels with the presynaptic neuron — its outgoing synapses all carry its sign. This matches cortex; violating Dale in silico is a common shortcut that changes the network's dynamics.
+    </div>
+
+    <p><strong>Defaults</strong>: 1024 neurons, 15% sparse connectivity, 32 input electrodes, 8 output electrodes. Membrane time constant 20 ms. STDP magnitudes A+ = 0.008, A- = 0.009 (slightly larger LTD than LTP is standard for stability). Homeostatic scaling target 10.0 (opt-in), weight decay 0.002 per stimulate() call (opt-in).</p>
+
+    <h3>The plasticity gate</h3>
+
+    <div class="bio-callout bio-callout-caution">
+      <span class="bio-callout-label">Load-bearing detail</span>
+      Bare STDP + feedback stimulation collapses the network within tens of trials. The root cause is that reward and punishment pulses run through the same <code>_step()</code> function as stimulus, so STDP writes weights on feedback-pulse timing instead of stimulus-response timing.
+    </div>
+
+    <p><strong>Fix</strong>: <code>stimulate()</code> takes a <code>plasticity: bool = True</code> flag. <code>apply_feedback()</code> hard-forces <code>plasticity=False</code> — can't be misused. Reward and punishment drive the network dynamics without writing to synapses.</p>
+
+    <h3>The trace reset</h3>
+
+    <p><code>Dish.reset_traces()</code> clears the <code>last_spike</code> array between trials so THIS trial's STDP only sees THIS trial's timing. Without it, cross-trial timing from feedback stimulation contaminates plasticity in the next trial, potentiating paths that should be class-independent. <code>FreeEnergyTrainer.trial()</code> calls it automatically at trial start.</p>
+
+    <h2 id="harness">Harness · closed-loop I/O</h2>
+
+    <p>The programming surface. Deliberately shaped like <code>cl-sdk</code>:</p>
+
+    <pre><code>from wetware import Dish, DishConfig, Harness
+
+with Harness(Dish(DishConfig(seed=7332))) as h:
+    h.stimulate(stimulus_vector, duration_ms=30)
+    spikes = h.read()
+    # or: prediction = h.infer(stimulus_vector, duration_ms=30)</code></pre>
+
+    <p>Every method delegates to the underlying <code>WetwareBackend</code>. When you swap the backend to <code>CorticalShim(endpoint="finalspark", api_key=...)</code>, the call sites don't change.</p>
+
+    <h2 id="fep">FreeEnergyTrainer · reward + punishment</h2>
+
+    <p>Karl Friston's Free Energy Principle in one sentence: biological systems minimize surprise — they rewire to keep the input predictable. Cortical Labs uses this practically: when the culture behaves correctly, the environment delivers rhythmic, predictable stimulation. When it errs, chaotic Poisson stimulation. Neurons rewire (via STDP) to keep the input predictable — which coincides with solving the task.</p>
+
+    <p><strong>Rhythmic reward</strong> defaults to 40 Hz gamma-band. <strong>Chaotic punishment</strong> defaults to 60 Hz Poisson. Both are cheap; both are honest to the biology.</p>
+
+    <p>The trainer records per-trial <code>correct</code>, cumulative <code>total_reward_ms</code>, and <code>total_punishment_ms</code> — those are the honest telemetry, not accuracy on a benchmark.</p>
+
+    <h2 id="router">Router · silicon vs wetware</h2>
+
+    <p>A deterministic keyword classifier. Not itself an LLM.</p>
+
+    <pre><code>from wetware import route, TaskKind
+
+route("classify this EEG signal")
+# Route(kind=TaskKind.PATTERN, backend='wetware', confidence=1.0)
+
+route("write me a summary of this document")
+# Route(kind=TaskKind.LANGUAGE, backend='silicon', confidence=1.0)</code></pre>
+
+    <p>Categories: <code>PATTERN</code>, <code>CONTROL</code> → wetware. <code>LANGUAGE</code>, <code>REASONING</code>, <code>KNOWLEDGE</code> → silicon. Falls back to silicon on ambiguity.</p>
+
+    <div class="bio-callout bio-callout-important">
+      <span class="bio-callout-label">The router is a data-out path</span>
+      Any task the router forwards to wetware crosses a process boundary. When the wetware backend is <span class="bio-badge bio-badge-cloud">CLOUD</span> or <span class="bio-badge bio-badge-physical">PHYSICAL</span>, that data leaves the caller's process — and, in the cloud case, leaves the machine. The caller must know. See <a href="#modes">Mode flag</a>.
+    </div>
+
+    <h2 id="shim">CorticalShim · the swap-point</h2>
+
+    <p>The whole hardware-portability story lives in one class. When <code>cl-sdk</code> or another biological backend is importable, <code>CorticalShim</code> binds through it and implements the <code>WetwareBackend</code> Protocol. When it isn't, calling any method raises a helpful error.</p>
+
+    <pre><code>from wetware import CorticalShim, Harness
+
+# Local sim — default
+h_local = Harness(Dish())
+
+# Real hardware — same interface, one line change
+h_bio = Harness(CorticalShim(endpoint="cortical-cloud", api_key=os.environ["CL_API_KEY"]))
+
+# Everything else stays identical:
+h_bio.stimulate(vec, duration_ms=30)
+spikes = h_bio.read()</code></pre>
+
+    <p><strong>This is the shape any hardware-swappable component should have.</strong> One env var, one implementation of the Protocol, no downstream changes. Compliance adapters, LLM backends, custody providers — the same pattern applies.</p>
+
+    <h2 id="persistence">Persistence · save / load</h2>
+
+    <p><code>Dish.save(path)</code> serializes weights, membrane state, refractory clocks, STDP traces, electrode mappings, sim clock, RNG bit-generator state, and full config to a single <code>.npz</code> file. <code>Dish.load(path)</code> restores byte-identical weights AND the exact RNG state, so subsequent stimulations produce identical trajectories.</p>
+
+    <p>This is verified by a round-trip test: save, load, stimulate both dishes with identical input, assert byte-identical spike output. The RNG-bit-state property is what makes replay determinism meaningful — without it, "restored" is aspirational.</p>
+
+    <h2 id="modes">Mode flag · SIMULATED / CLOUD / PHYSICAL</h2>
+
+    <p>Every backend-facing response carries a <code>mode</code> field. When integrated into a larger system, this must be surfaced in every UI panel that shows a result. Never conflate:</p>
+
+    <ul>
+      <li><span class="bio-badge bio-badge-simulated">SIMULATED</span> — local LIF simulator. Results are structurally faithful but biologically fictional.</li>
+      <li><span class="bio-badge bio-badge-cloud">CLOUD</span> — hosted biological backend (e.g. FinalSpark). Results are real, but the input data left this machine.</li>
+      <li><span class="bio-badge bio-badge-physical">PHYSICAL</span> — bench-local device (e.g. CL1). Results are real, data stayed local.</li>
+    </ul>
+
+    <div class="bio-callout bio-callout-caution">
+      <span class="bio-callout-label">Reporting rule</span>
+      A SIMULATED result must never be persisted or reported as ground truth. Same rule that separates a compliance-adapter stub from a real compliance check. If the surrounding UI does not distinguish them, the whole framing collapses.
+    </div>
+  </main>
+</body>
+</html>

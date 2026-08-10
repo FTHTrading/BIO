@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The substrate finding · BIO</title>
+  <link rel="stylesheet" href="_ds/shell.css">
+  <link rel="stylesheet" href="_ds/layout.css">
+  <link rel="stylesheet" href="_ds/components.css">
+  <link rel="stylesheet" href="_ds/print.css">
+</head>
+<body data-bio-page="substrate-finding">
+  <script src="_ds/nav.js"></script>
+
+  <main class="bio-main">
+    <h1>The substrate finding</h1>
+
+    <p>The honest result of running FEP + STDP against the LIF simulator on random 15% connectivity. Not the marketing result.</p>
+
+    <div class="bio-toc" role="navigation" aria-label="On this page">
+      <span class="bio-toc-label">On this page</span>
+      <ol>
+        <li><a href="#claim">The claim</a></li>
+        <li><a href="#collapse">The collapse mode</a></li>
+        <li><a href="#interventions">The three interventions</a></li>
+        <li><a href="#discriminator">The null discriminator</a></li>
+        <li><a href="#result">The 10-seed result</a></li>
+        <li><a href="#reading">How to read this</a></li>
+      </ol>
+    </div>
+
+    <h2 id="claim">The claim</h2>
+
+    <div class="bio-callout bio-callout-finding">
+      <span class="bio-callout-label">Finding</span>
+      Free-Energy-Principle training on the LIF simulator with random 15% connectivity does <strong>not</strong> steer output distributions above chance. The infrastructure prevents catastrophic collapse; the substrate itself does not learn.
+    </div>
+
+    <p>An earlier, single-seed version of the toward-target test XPASSed on seed 29 with +0.65 signed movement. That result was updated in the moment as "the loop is steering." A 10-seed sweep with a shuffled-label null control retracted the claim.</p>
+
+    <h2 id="collapse">The collapse mode</h2>
+
+    <p>Bare STDP + reward-pulse stimulation collapses the network within tens of trials. The failure has a root cause and a proximate cause.</p>
+
+    <p><strong>Root cause</strong>: reward and punishment stimulation run through the same <code>_step()</code> function as stimulus. STDP updates weights based on last-spike timing. When the reward pulses fire input electrodes at high amplitude for 100 ms, the resulting spikes overwrite the <code>last_spike</code> trace with reward-pulse timing. The next stimulus's STDP then sees reward-timing rather than stimulus-timing, and potentiates class-independent paths. Over trials the network converges to firing uniformly regardless of input.</p>
+
+    <p><strong>Proximate cause</strong>: without weight normalization, LTP saturates all pathways to <code>w_max</code>. Everything fires on everything.</p>
+
+    <h2 id="interventions">The three interventions</h2>
+
+    <p>Three fixes, none of which change the caller-facing interface:</p>
+
+    <ol>
+      <li><strong>Plasticity gate</strong> — <code>stimulate(..., plasticity: bool = True)</code>. <code>apply_feedback()</code> hard-forces <code>plasticity=False</code>. Feedback pulses drive dynamics without writing to synapses.</li>
+      <li><strong>Trace reset per trial</strong> — <code>Dish.reset_traces()</code> clears <code>last_spike</code>. <code>FreeEnergyTrainer.trial()</code> calls it at trial start so THIS trial's STDP only sees THIS trial's timing.</li>
+      <li><strong>Homeostatic scaling + weight decay</strong> — <code>homeostatic_target_row_sum=10.0</code> caps STDP runaway by renormalizing each row of <code>|W|</code> to a target; <code>weight_decay=0.002</code> per <code>stimulate()</code> call slowly forgets. Set the homeostatic target ABOVE the initial row-sum (~6-7 for the defaults) so it acts as a stabilizing ceiling, not a shrink.</li>
+    </ol>
+
+    <p>With those in place, the anti-collapse metric goes from catastrophic to survivable:</p>
+
+    <table>
+      <thead><tr><th>Condition</th><th>Baseline L1</th><th>Trained L1</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>No interventions</td><td>4.30</td><td>0.00</td><td>Complete collapse</td></tr>
+        <tr><td>All three interventions</td><td>4.30</td><td>2.50</td><td>Survived (~40% degraded)</td></tr>
+      </tbody>
+    </table>
+
+    <p>Survived. But: survived is not learned.</p>
+
+    <h2 id="discriminator">The null discriminator</h2>
+
+    <div class="bio-callout bio-callout-caution">
+      <span class="bio-callout-label">Load-bearing methodology</span>
+      A single seed is not evidence. "Baseline L1 differs from trained L1" is not evidence. Toward-target signed movement > 0 is not evidence. Toward-target signed movement <em>on real labels, exceeding toward-target signed movement on randomly shuffled labels, across ≥10 seeds, normalized against total activity</em> — that is evidence.
+    </div>
+
+    <p>The full test:</p>
+
+    <ol>
+      <li>For each of 10 seeds, build the same dish config, run FEP training with real labels.</li>
+      <li>For each of the same 10 seeds, run FEP training with the labels randomly shuffled (destroys any stimulus→target correspondence but keeps all other dynamics).</li>
+      <li>Measure normalized signed movement: <code>(own_target_share − other_target_share) / total_activity</code> — normalizing prevents "decay with bias" from disguising itself as steering.</li>
+      <li>Compare medians. Real must beat null by a threshold.</li>
+    </ol>
+
+    <h2 id="result">The 10-seed result</h2>
+
+    <div class="bio-kpi-row">
+      <div class="bio-kpi">
+        <div class="bio-kpi-label">Real (median)</div>
+        <div class="bio-kpi-value bio-kpi-real">+0.0007</div>
+        <div style="font-size: 0.72rem; color: rgba(247,245,238,0.6);">normalized signed movement</div>
+      </div>
+      <div class="bio-kpi">
+        <div class="bio-kpi-label">Null (median)</div>
+        <div class="bio-kpi-value bio-kpi-null">+0.0632</div>
+        <div style="font-size: 0.72rem; color: rgba(247,245,238,0.6);">shuffled-label control</div>
+      </div>
+      <div class="bio-kpi">
+        <div class="bio-kpi-label">Δ activity / trial</div>
+        <div class="bio-kpi-value">-50 spikes</div>
+        <div style="font-size: 0.72rem; color: rgba(247,245,238,0.6);">every seed decays</div>
+      </div>
+    </div>
+
+    <p>The null wins. Real training does not produce toward-target movement above what randomly-labeled training produces. Additionally, every seed shows ~50-spike total-activity decay per trial — any positive signed movement observed on individual seeds (including the earlier seed 29 result) is decay-with-bias, not steering.</p>
+
+    <h2 id="reading">How to read this</h2>
+
+    <p><strong>The FEP + STDP loop, on random topology, does not learn.</strong> That is the honest statement. It has three components:</p>
+
+    <ul>
+      <li>The three interventions (plasticity gate, trace reset, homeostatic scaling) DO prevent catastrophic collapse. That is verified anti-collapse infrastructure.</li>
+      <li>The anti-collapse metric (trained L1 as fraction of baseline L1) reports survival, not learning.</li>
+      <li>To detect learning, the null discriminator is required. On this substrate, the discriminator says no.</li>
+    </ul>
+
+    <p>The finding does not indict FEP or STDP as trainers. It says: <strong>this substrate has no differential path for STDP to sharpen</strong>. In random 15% connectivity there is roughly no more path from class-A stimulus electrodes to any class-A-specific output group than to any class-B-specific one. Class-selective potentiation needs class-selective paths to exist above noise first. On i.i.d. random topology, they don't.</p>
+
+    <div class="bio-callout bio-callout-tip">
+      <span class="bio-callout-label">What would flip this green</span>
+      Curated topology — spatially structured connectivity where nearby electrodes preferentially connect to nearby output electrodes, or electrode-clustered inputs that give each class a differential path to its own target group. When that's added, the toward-target test flips from xfail(strict) to passing, and the substrate finding updates. Both flips are commitments to enforce mechanically, not just to remember.
+    </div>
+
+    <div class="bio-callout bio-callout-note">
+      <span class="bio-callout-label">Why this framing matters</span>
+      Most write-ups of the same experiment would report "baseline L1 4.3, trained L1 2.5, network survives training — early results promising, tuning ongoing." That's the marketing frame. It reads as progress. It's also structurally identical to "network decays 42% and I noticed a positive bias on one seed." The null discriminator is the difference between those two sentences.
+    </div>
+  </main>
+</body>
+</html>

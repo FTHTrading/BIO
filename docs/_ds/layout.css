@@ -1,0 +1,113 @@
+/**
+ * _ds/layout.css — content typography and rhythm.
+ */
+
+@import url('tokens.css');
+
+.bio-main h1, .bio-main h2, .bio-main h3, .bio-main h4 {
+  font-family: var(--bio-body-serif);
+  color: var(--bio-fg);
+  line-height: var(--bio-lh-tight);
+  margin-top: 2.2rem;
+  margin-bottom: 0.7rem;
+}
+.bio-main h1 {
+  font-size: 2.15rem;
+  margin-top: 0.4rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--bio-spike);
+  display: inline-block;
+}
+.bio-main h2 {
+  font-size: 1.55rem;
+  border-left: 4px solid var(--bio-teal);
+  padding-left: 0.7rem;
+}
+.bio-main h3 { font-size: 1.2rem; color: var(--bio-teal-2); }
+.bio-main h4 { font-size: 1.02rem; color: var(--bio-soma-2); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.bio-main p, .bio-main li { font-size: 1.02rem; }
+.bio-main p { margin: 1rem 0; }
+.bio-main strong { color: var(--bio-fg); font-weight: 700; }
+.bio-main em { font-style: italic; color: var(--bio-soma-2); }
+
+.bio-main a {
+  color: var(--bio-teal-2);
+  text-decoration: underline;
+  text-decoration-color: var(--bio-teal);
+  text-underline-offset: 2px;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+.bio-main a:hover { color: var(--bio-spike); text-decoration-color: var(--bio-spike); }
+
+.bio-main code {
+  font-family: var(--bio-mono);
+  font-size: 0.92em;
+  background: var(--bio-bg-panel);
+  padding: 0.08rem 0.34rem;
+  border-radius: var(--bio-rad-sm);
+  border: 1px solid var(--bio-line);
+  color: var(--bio-deep-2);
+}
+.bio-main pre {
+  font-family: var(--bio-mono);
+  background: var(--bio-deep);
+  color: #E9E5D8;
+  padding: 1rem 1.2rem;
+  border-radius: var(--bio-rad-md);
+  border-left: 4px solid var(--bio-spike);
+  overflow-x: auto;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+.bio-main pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  color: inherit;
+}
+
+.bio-main blockquote {
+  margin: 1.4rem 0;
+  padding: 0.4rem 1.2rem;
+  border-left: 4px solid var(--bio-teal);
+  background: var(--bio-bg-panel);
+  color: var(--bio-fg);
+  font-style: italic;
+}
+
+.bio-main ul, .bio-main ol { padding-left: 1.4rem; }
+.bio-main li { margin: 0.35rem 0; }
+
+.bio-main hr {
+  border: none;
+  border-top: 1px solid var(--bio-line);
+  margin: 2.5rem 0;
+}
+
+.bio-main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--bio-ui-sans);
+  font-size: 0.92rem;
+  margin: 1.4rem 0;
+  background: var(--bio-bg-panel);
+  border-radius: var(--bio-rad-md);
+  overflow: hidden;
+  border: 1px solid var(--bio-line);
+}
+.bio-main th, .bio-main td {
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--bio-line);
+}
+.bio-main th {
+  background: var(--bio-deep);
+  color: #F7F5EE;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.78rem;
+}
+.bio-main tr:last-child td { border-bottom: none; }
+.bio-main tr:hover td { background: var(--bio-bg-panel-2); }

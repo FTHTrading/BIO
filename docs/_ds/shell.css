@@ -1,0 +1,102 @@
+/**
+ * _ds/shell.css — page chrome: masthead, nav, footer.
+ * Depends on tokens.css.
+ */
+
+@import url('tokens.css');
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--bio-body-serif);
+  line-height: var(--bio-lh-body);
+  color: var(--bio-fg);
+  background: var(--bio-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.bio-mast {
+  background: var(--bio-deep);
+  color: #F7F5EE;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 4px solid var(--bio-spike);
+}
+.bio-mast-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.bio-mast a { color: inherit; text-decoration: none; }
+.bio-mast .bio-title {
+  font-family: var(--bio-body-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.bio-mast .bio-title .bio-title-accent {
+  color: var(--bio-spike);
+  font-weight: 700;
+}
+.bio-mast .bio-sub {
+  font-family: var(--bio-ui-sans);
+  font-size: 0.82rem;
+  color: rgba(247, 245, 238, 0.68);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.bio-nav {
+  background: var(--bio-deep-2);
+  color: #F7F5EE;
+  border-bottom: 1px solid rgba(247, 245, 238, 0.14);
+  font-family: var(--bio-ui-sans);
+  font-size: 0.86rem;
+}
+.bio-nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0.55rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+}
+.bio-nav a {
+  color: #E1DED2;
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+.bio-nav a:hover { color: #F7F5EE; border-bottom-color: var(--bio-spike); }
+.bio-nav a[aria-current="page"] { color: #F7F5EE; border-bottom-color: var(--bio-spike); }
+
+.bio-main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.bio-foot {
+  background: var(--bio-deep);
+  color: rgba(247, 245, 238, 0.75);
+  padding: 2rem 1.5rem 2.5rem;
+  margin-top: 4rem;
+  font-family: var(--bio-ui-sans);
+  font-size: 0.82rem;
+}
+.bio-foot-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.bio-foot a { color: #E1DED2; text-decoration: underline; text-decoration-color: rgba(232, 93, 31, 0.4); }
+.bio-foot a:hover { text-decoration-color: var(--bio-spike); }
+.bio-foot small { color: rgba(247, 245, 238, 0.5); }

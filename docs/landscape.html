@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landscape · BIO</title>
+  <link rel="stylesheet" href="_ds/shell.css">
+  <link rel="stylesheet" href="_ds/layout.css">
+  <link rel="stylesheet" href="_ds/components.css">
+  <link rel="stylesheet" href="_ds/print.css">
+</head>
+<body data-bio-page="landscape">
+  <script src="_ds/nav.js"></script>
+
+  <main class="bio-main">
+    <h1>Landscape</h1>
+
+    <p>Positioning against the three categories of open biological-computing work as of 2026. Where each fits, and what integrating each would require.</p>
+
+    <div class="bio-toc" role="navigation" aria-label="On this page">
+      <span class="bio-toc-label">On this page</span>
+      <ol>
+        <li><a href="#wetware">Real wetware / organoid</a></li>
+        <li><a href="#simulation">Biological simulation</a></li>
+        <li><a href="#bci">Brain-computer interfaces</a></li>
+        <li><a href="#positioning">Where BIO fits</a></li>
+      </ol>
+    </div>
+
+    <h2 id="wetware">Real wetware / organoid intelligence</h2>
+
+    <p>Platforms that interface directly with living cells.</p>
+
+    <h3>FinalSpark Neuroplatform</h3>
+
+    <p>Swiss startup operating the first remotely-accessible biocomputing platform. Living brain organoids in Lausanne, exposed over a Python API. Researchers worldwide can run 24/7 electrophysiological experiments — stimulate, monitor, train — against real organoids without owning any hardware.</p>
+
+    <p><a href="https://finalspark.com/" rel="noopener">finalspark.com</a></p>
+
+    <div class="bio-callout bio-callout-important">
+      <span class="bio-callout-label">Integration shape</span>
+      Ideal second implementation of the <code>WetwareBackend</code> Protocol. Same <code>stimulate() / read() / snapshot()</code> surface; the shim binds through FinalSpark's REST API. Testable today (no bench hardware required).
+      <br><br>
+      <strong>Gates before integration:</strong> mode flag surfaced as <span class="bio-badge bio-badge-cloud">CLOUD</span> in every response; tier ceiling on estate data (nothing sensitive routes to a third-party wet lab); per-request receipts for every routing decision.
+    </div>
+
+    <h3>Cortical Labs SDK (cl-sdk)</h3>
+
+    <p>Australian company; makers of the CL1 device (~$35K, bench-local biological computer with 800K living human neurons on a microelectrode array). Same <em>DishBrain</em> team that taught neurons to play <em>Pong</em> in 2022. Open-source Python SDK includes a local simulator so callers can develop without hardware.</p>
+
+    <p><a href="https://docs.corticallabs.com/" rel="noopener">docs.corticallabs.com</a> · <a href="https://github.com/Cortical-Labs/cl-sdk" rel="noopener">github.com/Cortical-Labs/cl-sdk</a></p>
+
+    <div class="bio-callout bio-callout-note">
+      <span class="bio-callout-label">Reference implementation</span>
+      BIO's <code>Harness</code> API is deliberately shaped like <code>cl-sdk</code>. <code>CorticalShim</code> is the direct bind-point when a CL1 becomes available. Callers written against BIO's Harness should run unchanged.
+    </div>
+
+    <h2 id="simulation">Biological neural simulation</h2>
+
+    <p>Simulators that faithfully model the chaotic, spiking dynamics of biological brains — without a physical dish.</p>
+
+    <h3>BindsNET</h3>
+
+    <p>PyTorch-backed spiking neural network library. Built specifically to bridge biological SNNs with mainstream machine learning — you can define an SNN and train it with familiar ML techniques.</p>
+
+    <p><a href="https://bindsnet-docs.readthedocs.io/" rel="noopener">bindsnet-docs.readthedocs.io</a></p>
+
+    <div class="bio-callout bio-callout-finding">
+      <span class="bio-callout-label">Highest-leverage integration</span>
+      A BindsNET backend would be the third <code>WetwareBackend</code> implementation and would give a definitive answer to the current substrate finding. If BindsNET flips the toward-target xfail green on the same random 15% topology, the current trainer (hand-rolled STDP) is the problem. If it doesn't, the substrate is. That's an answer this project cannot currently get.
+    </div>
+
+    <h3>Brian 2</h3>
+
+    <p>Highly flexible open-source Python simulator. Define biologically plausible neuron models (LIF, Hodgkin-Huxley) with standard mathematical notation. Runs single-workstation scale; excellent for prototyping specific mechanisms.</p>
+
+    <p><a href="https://briansimulator.org/" rel="noopener">briansimulator.org</a></p>
+
+    <h3>NEST</h3>
+
+    <p>Optimized for scale rather than flexibility. Simulates massive, brain-scale networks of spiking neurons. Core computational engine for the European Human Brain Project.</p>
+
+    <p><a href="https://www.nest-simulator.org/" rel="noopener">nest-simulator.org</a></p>
+
+    <h3>NEURON</h3>
+
+    <p>The gold standard for deep biophysical simulation. Models the 3D anatomical morphology and precise biophysics of individual neurons — exact ion channels across specific dendrites and axons. Where the other tools model dots in a network, NEURON models the geometry.</p>
+
+    <p><a href="https://neuron.yale.edu/" rel="noopener">neuron.yale.edu</a></p>
+
+    <div class="bio-callout bio-callout-note">
+      <span class="bio-callout-label">Not queued</span>
+      Brian 2 / NEST / NEURON would give more biologically accurate LIF than BIO's current implementation — but they don't touch the learning question. Adding them would move the "no steering on random topology" finding into a better-instrumented substrate without changing the finding.
+    </div>
+
+    <h2 id="bci">Brain-computer interfaces</h2>
+
+    <h3>OpenBCI</h3>
+
+    <p>The standard for open-source BCI. Open hardware schematics + software for high-resolution EEG / EMG / ECG capture. Heavily used for research systems where the human brain controls robotics, digital environments, or software.</p>
+
+    <p><a href="https://openbci.com/" rel="noopener">openbci.com</a></p>
+
+    <div class="bio-callout bio-callout-note">
+      <span class="bio-callout-label">Different layer</span>
+      BCI hardware is on the input side — signals from a human brain into a computer. BIO is on the compute side — the substrate that does biological-inspired processing. They compose (an OpenBCI stream could be classified by BIO's Router as PATTERN and routed to wetware for closed-loop response) but they don't overlap.
+    </div>
+
+    <h2 id="positioning">Where BIO fits</h2>
+
+    <table>
+      <thead><tr><th>Layer</th><th>Purpose</th><th>Current backends</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Interface</td>
+          <td>cl-sdk-shaped closed-loop I/O</td>
+          <td>Harness (universal)</td>
+        </tr>
+        <tr>
+          <td>Trainer</td>
+          <td>Free-Energy-Principle reward + punishment</td>
+          <td>FreeEnergyTrainer (universal); BindsNET (queued)</td>
+        </tr>
+        <tr>
+          <td>Substrate</td>
+          <td>Where the computation happens</td>
+          <td>Dish (LIF+STDP); CorticalShim → cl-sdk (queued); CorticalShim → FinalSpark (queued)</td>
+        </tr>
+        <tr>
+          <td>Router</td>
+          <td>Silicon-vs-wetware routing</td>
+          <td>Router (deterministic, keyword-based)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The pattern: <strong>one interface, many implementations of the same Protocol.</strong> A caller written against the interface can be moved between substrates by flipping one environment variable. This is the shape any hardware-swappable component should have — the same pattern applies to LLM backends, compliance adapters, custody providers, and anything else that has a "development mock, production real" split.</p>
+  </main>
+</body>
+</html>

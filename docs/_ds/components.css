@@ -1,0 +1,158 @@
+/**
+ * _ds/components.css — semantic callouts, badges, cards, TOC.
+ * Colour-coded so a reader can scan for signal type at a glance.
+ */
+
+@import url('tokens.css');
+
+/* ---- callouts: five semantic types, colour-coded --------------------- */
+
+.bio-callout {
+  margin: 1.4rem 0;
+  padding: 0.9rem 1.1rem 0.9rem 1.2rem;
+  border-radius: var(--bio-rad-md);
+  border-left: 4px solid var(--bio-teal);
+  background: var(--bio-bg-panel);
+  color: var(--bio-fg);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.bio-callout .bio-callout-label {
+  display: inline-block;
+  font-family: var(--bio-ui-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--bio-rad-sm);
+}
+
+.bio-callout-note        { border-left-color: var(--bio-teal); }
+.bio-callout-note .bio-callout-label      { background: var(--bio-teal); color: #F7F5EE; }
+
+.bio-callout-tip         { border-left-color: var(--bio-jade); }
+.bio-callout-tip .bio-callout-label       { background: var(--bio-jade); color: #F7F5EE; }
+
+.bio-callout-important   { border-left-color: var(--bio-plum); }
+.bio-callout-important .bio-callout-label { background: var(--bio-plum); color: #F7F5EE; }
+
+.bio-callout-warning     { border-left-color: var(--bio-amber); }
+.bio-callout-warning .bio-callout-label   { background: var(--bio-amber); color: #2E2210; }
+
+.bio-callout-caution     { border-left-color: var(--bio-red); }
+.bio-callout-caution .bio-callout-label   { background: var(--bio-red); color: #F7F5EE; }
+
+.bio-callout-finding     { border-left-color: var(--bio-spike); background: linear-gradient(to right, rgba(232, 93, 31, 0.08), var(--bio-bg-panel) 40%); }
+.bio-callout-finding .bio-callout-label   { background: var(--bio-spike); color: #F7F5EE; }
+
+/* ---- badges (used inline in prose) ---------------------------------- */
+
+.bio-badge {
+  display: inline-block;
+  font-family: var(--bio-ui-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  vertical-align: middle;
+  border: 1px solid transparent;
+}
+.bio-badge-simulated { background: var(--bio-bg-panel-2); color: var(--bio-soma-2); border-color: var(--bio-line-2); }
+.bio-badge-cloud     { background: rgba(47, 111, 112, 0.16); color: var(--bio-teal-2); border-color: var(--bio-teal); }
+.bio-badge-physical  { background: rgba(232, 93, 31, 0.14); color: var(--bio-spike-2); border-color: var(--bio-spike); }
+.bio-badge-xfail     { background: rgba(176, 48, 50, 0.14); color: var(--bio-red); border-color: var(--bio-red); }
+.bio-badge-pass      { background: rgba(75, 143, 111, 0.16); color: #2E5D48; border-color: var(--bio-jade); }
+.bio-badge-open      { background: rgba(192, 138, 46, 0.16); color: #6A4A15; border-color: var(--bio-amber); }
+
+/* ---- table of contents (in-page) ----------------------------------- */
+
+.bio-toc {
+  background: var(--bio-bg-panel);
+  border: 1px solid var(--bio-line);
+  border-left: 4px solid var(--bio-teal);
+  padding: 1rem 1.2rem;
+  border-radius: var(--bio-rad-md);
+  font-family: var(--bio-ui-sans);
+  font-size: 0.92rem;
+  margin: 1.6rem 0 2.2rem;
+}
+.bio-toc-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bio-teal-2);
+  margin-bottom: 0.4rem;
+}
+.bio-toc ol { margin: 0; padding-left: 1.2rem; }
+.bio-toc li { margin: 0.22rem 0; }
+.bio-toc a { color: var(--bio-fg); text-decoration: none; border-bottom: 1px dotted var(--bio-line-2); }
+.bio-toc a:hover { color: var(--bio-spike); border-bottom-color: var(--bio-spike); }
+
+/* ---- cards (for the module grid on architecture page) --------------- */
+
+.bio-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.8rem 0;
+}
+.bio-card {
+  background: var(--bio-bg-panel);
+  border: 1px solid var(--bio-line);
+  border-top: 4px solid var(--bio-teal);
+  border-radius: var(--bio-rad-md);
+  padding: 1.1rem 1.2rem 1.2rem;
+  font-family: var(--bio-ui-sans);
+}
+.bio-card-dish       { border-top-color: var(--bio-spike); }
+.bio-card-harness    { border-top-color: var(--bio-teal); }
+.bio-card-fep        { border-top-color: var(--bio-amber); }
+.bio-card-router     { border-top-color: var(--bio-plum); }
+.bio-card-shim       { border-top-color: var(--bio-jade); }
+
+.bio-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--bio-body-serif);
+  font-size: 1.05rem;
+  color: var(--bio-deep);
+}
+.bio-card p { margin: 0.35rem 0; font-size: 0.92rem; color: var(--bio-soma-2); }
+
+/* ---- KPI / metric strip (numeric findings) ------------------------- */
+
+.bio-kpi-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1.6rem 0;
+}
+.bio-kpi {
+  flex: 1 1 160px;
+  background: var(--bio-deep);
+  color: #F7F5EE;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--bio-rad-md);
+  border-left: 4px solid var(--bio-spike);
+  font-family: var(--bio-ui-sans);
+}
+.bio-kpi-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 238, 0.65);
+  margin-bottom: 0.3rem;
+}
+.bio-kpi-value {
+  font-family: var(--bio-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #F7F5EE;
+}
+.bio-kpi-value.bio-kpi-null { color: var(--bio-amber); }
+.bio-kpi-value.bio-kpi-real { color: var(--bio-spike); }

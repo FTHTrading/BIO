@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIO · substrate-honest biological computing</title>
+  <meta name="description" content="A closed-loop stimulate/read/train interface shaped like cl-sdk, running against a local LIF simulator by default, with one swap-point that binds to real biological hardware.">
+  <link rel="stylesheet" href="_ds/shell.css">
+  <link rel="stylesheet" href="_ds/layout.css">
+  <link rel="stylesheet" href="_ds/components.css">
+  <link rel="stylesheet" href="_ds/print.css">
+</head>
+<body data-bio-page="index">
+  <script src="_ds/nav.js"></script>
+
+  <main class="bio-main">
+    <h1>BIO</h1>
+
+    <p><strong>Substrate-honest biological computing infrastructure.</strong> A parallel layer designed to look, from the caller's side, exactly like the <a href="https://docs.corticallabs.com/" rel="noopener">Cortical Labs SDK</a> — but running against a local leaky-integrate-and-fire (LIF) neural culture simulator by default, with a single swap-point that binds to real hardware (CL1, <a href="https://finalspark.com/" rel="noopener">FinalSpark</a>, or any future biological backend) when it becomes available.</p>
+
+    <div class="bio-toc" role="navigation" aria-label="On this page">
+      <span class="bio-toc-label">On this page</span>
+      <ol>
+        <li><a href="#what">What this is</a></li>
+        <li><a href="#not">What this is not</a></li>
+        <li><a href="#modules">The five modules</a></li>
+        <li><a href="#finding">The substrate finding</a></li>
+        <li><a href="#status">Current status</a></li>
+      </ol>
+    </div>
+
+    <h2 id="what">What this is</h2>
+
+    <div class="bio-callout bio-callout-note">
+      <span class="bio-callout-label">Design intent</span>
+      A closed-loop <code>stimulate() / read() / infer()</code> interface, shaped like <code>cl-sdk</code>, running against a local simulator by default. Everything the caller does is portable to real hardware without code changes.
+    </div>
+
+    <p>Five modules, all pure Python + NumPy — designed so the caller does not know whether they are talking to silicon or a dish sitting on a bench.</p>
+
+    <div class="bio-card-grid">
+      <div class="bio-card bio-card-dish">
+        <h3>Dish</h3>
+        <p>LIF neurons with STDP plasticity. Sparse random topology. Dale's principle.</p>
+      </div>
+      <div class="bio-card bio-card-harness">
+        <h3>Harness</h3>
+        <p><code>stimulate() / read() / infer()</code>. Closed-loop, <code>cl-sdk</code>-shaped.</p>
+      </div>
+      <div class="bio-card bio-card-fep">
+        <h3>FreeEnergyTrainer</h3>
+        <p>Right answer → rhythmic gamma reward. Wrong → Poisson chaos.</p>
+      </div>
+      <div class="bio-card bio-card-router">
+        <h3>Router</h3>
+        <p>Deterministic classifier. PATTERN / CONTROL → wetware. LANGUAGE / REASONING → silicon.</p>
+      </div>
+      <div class="bio-card bio-card-shim">
+        <h3>CorticalShim</h3>
+        <p>Single bind-point for real hardware. One env var swaps backends. Never touches call sites.</p>
+      </div>
+    </div>
+
+    <p>See <a href="architecture.html">Architecture</a> for the mechanics.</p>
+
+    <h2 id="not">What this is not</h2>
+
+    <div class="bio-callout bio-callout-important">
+      <span class="bio-callout-label">Not a claim</span>
+      This is <strong>not</strong> a claim that the local simulator learns like living neurons do. It is a claim that the <em>interface</em> is faithful to the way biological computing is programmed today, and that a system built against it can move to real hardware without redesign.
+    </div>
+
+    <div class="bio-callout bio-callout-caution">
+      <span class="bio-callout-label">Honest result</span>
+      The simulator does <strong>not</strong> learn stimulus→response on random topology. A 10-seed sweep with a shuffled-label null control proves it. Any single-seed "learning" is decay-with-bias, not steering. Read <a href="substrate-finding.html">The substrate finding</a> — the honest result is more useful than the marketing one.
+    </div>
+
+    <h2 id="modules">The five modules — one paragraph each</h2>
+
+    <h3>Dish</h3>
+    <p>A grid of LIF neurons (default: 1024) with sparse random connectivity, obeying Dale's principle (each neuron is either excitatory or inhibitory, its sign propagates to all its outgoing synapses). Weights update via spike-timing-dependent plasticity (STDP) — the pre-then-post spike pair strengthens, post-then-pre weakens. Deterministic given seed. Save / load round-trips bit-identical, RNG state included, verified by test.</p>
+
+    <h3>Harness</h3>
+    <p>The programming surface: <code>stimulate(vector, duration_ms)</code> injects electrode currents; <code>read()</code> returns per-electrode spike counts for the last stimulation window; <code>infer(vector)</code> is stimulate-then-argmax. Deliberately shaped like <code>cl-sdk</code>. Any caller written against Harness runs unchanged when the backend is swapped to real hardware.</p>
+
+    <h3>FreeEnergyTrainer</h3>
+    <p>Karl Friston's Free Energy Principle applied as training: when the network's output matches the target, deliver rhythmic (predictable) gamma-band stimulation as reward. When it doesn't, deliver Poisson-distributed chaos as punishment. Neurons rewire (via STDP) to avoid the chaos — which coincides with solving the task. Same paradigm Cortical Labs used to teach cultured neurons to play <em>Pong</em> (Kagan et al., 2022).</p>
+
+    <h3>Router</h3>
+    <p>Deterministic keyword classifier that decides whether a task belongs on silicon (LLM) or wetware (dish). Not itself an LLM — we don't put an LLM in the loop that decides who gets to be in the loop. Small-data pattern recognition and real-time closed-loop control → wetware. Language and open-ended reasoning → silicon. Falls back to silicon on ambiguity.</p>
+
+    <h3>CorticalShim</h3>
+    <p>The single swap-point. When real hardware is present, one env var (<code>WETWARE_BACKEND=cortical</code>) causes the Harness to bind through <code>CorticalShim</code> to <code>cl-sdk</code> (or FinalSpark's REST API, or a future biological backend), with no changes to any call site. This is the shape the compliance-adapters, the wetware backends, and any hardware-swappable component should have.</p>
+
+    <h2 id="finding">The substrate finding</h2>
+
+    <p>A 10-seed sweep with a shuffled-label null control was decisive:</p>
+
+    <div class="bio-kpi-row">
+      <div class="bio-kpi">
+        <div class="bio-kpi-label">Real training</div>
+        <div class="bio-kpi-value bio-kpi-real">+0.0007</div>
+        <div style="font-size: 0.72rem; color: rgba(247,245,238,0.6);">median normalized signed movement</div>
+      </div>
+      <div class="bio-kpi">
+        <div class="bio-kpi-label">Shuffled labels (null)</div>
+        <div class="bio-kpi-value bio-kpi-null">+0.0632</div>
+        <div style="font-size: 0.72rem; color: rgba(247,245,238,0.6);">null median · null wins</div>
+      </div>
+      <div class="bio-kpi">
+        <div class="bio-kpi-label">Total activity Δ / trial</div>
+        <div class="bio-kpi-value">-50 spikes</div>
+        <div style="font-size: 0.72rem; color: rgba(247,245,238,0.6);">every seed shows decay</div>
+      </div>
+    </div>
+
+    <p>There is no steering on random topology. The anti-collapse infrastructure holds (baseline L1 4.3 → trained 2.5, versus 4.3 → 0.0 without the stability knobs), but "held" is not "learned." Convergence needs curated topology — spatially structured connectivity, or electrode-clustered inputs that give class-A stimuli a differential path to class-A outputs to begin with. STDP can only reinforce paths that already exist above noise; on i.i.d. sparse random it has nothing to sharpen.</p>
+
+    <p>Full write-up including the discriminator methodology: <a href="substrate-finding.html">The substrate finding</a>.</p>
+
+    <h2 id="status">Current status</h2>
+
+    <ul>
+      <li><span class="bio-badge bio-badge-pass">15 pass</span> <span class="bio-badge bio-badge-xfail">1 xfail (strict)</span> — 16-test suite; the xfail is the toward-target-vs-null test, expected to flip green when curated topology lands.</li>
+      <li><span class="bio-badge bio-badge-simulated">SIMULATED</span> — local LIF backend. Set <code>WETWARE_BACKEND=cortical</code> when hardware is present. Mode is surfaced in every response so a caller can never mistake a simulated result for a physical one.</li>
+      <li><span class="bio-badge bio-badge-open">Roadmap open</span> — BindsNET backend queued as controlled comparison; FinalSpark backend queued behind mode-flag + tier ceiling; curated topology in flight.</li>
+    </ul>
+
+    <div class="bio-callout bio-callout-tip">
+      <span class="bio-callout-label">If you build on this</span>
+      Two lines of methodology worth carrying with you: (1) every substrate-quality claim needs a shuffled-label null control, not just a baseline. (2) The single swap-point pattern (<code>CorticalShim</code>) is the shape any hardware-swappable component should have — one env var, no downstream changes.
+    </div>
+  </main>
+</body>
+</html>

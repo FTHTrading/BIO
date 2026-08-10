@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary · BIO</title>
+  <link rel="stylesheet" href="_ds/shell.css">
+  <link rel="stylesheet" href="_ds/layout.css">
+  <link rel="stylesheet" href="_ds/components.css">
+  <link rel="stylesheet" href="_ds/print.css">
+</head>
+<body data-bio-page="glossary">
+  <script src="_ds/nav.js"></script>
+
+  <main class="bio-main">
+    <h1>Glossary</h1>
+
+    <p>Terms as used in this project. Where a term is standard in computational neuroscience, we use the standard meaning; where we've narrowed it for our purposes, we say so.</p>
+
+    <div class="bio-toc" role="navigation" aria-label="On this page">
+      <span class="bio-toc-label">On this page</span>
+      <ol>
+        <li><a href="#neuroscience">Neuroscience terms</a></li>
+        <li><a href="#project">Project terms</a></li>
+        <li><a href="#discipline">Discipline terms</a></li>
+      </ol>
+    </div>
+
+    <h2 id="neuroscience">Neuroscience terms</h2>
+
+    <h3>LIF · Leaky-integrate-and-fire</h3>
+    <p>The simplest useful neuron model. The membrane potential integrates input current and leaks toward a resting potential; when it crosses a threshold, the neuron emits a spike and enters a brief refractory period during which it can't fire again. Ignores subthreshold biophysics; captures the "integrate until you fire" essence.</p>
+
+    <h3>STDP · Spike-timing-dependent plasticity</h3>
+    <p>The learning rule cortex actually uses. If a presynaptic neuron fires shortly BEFORE a postsynaptic neuron, the connection between them strengthens (long-term potentiation, LTP). If it fires shortly AFTER, the connection weakens (long-term depression, LTD). Local, temporal, biologically realistic. Not gradient descent.</p>
+
+    <h3>Dale's principle</h3>
+    <p>Each neuron is either purely excitatory or purely inhibitory across all its outgoing synapses. Named for Sir Henry Dale (1930s). Mostly true in cortex; violating it in silico is a common shortcut that changes network dynamics.</p>
+
+    <h3>FEP · Free Energy Principle</h3>
+    <p>Karl Friston's framework: biological systems minimize surprise — they rewire to keep their sensory input predictable. As a training paradigm: reward correct behaviour with rhythmic predictable stimulation; punish incorrect behaviour with chaotic Poisson noise. Neurons rewire to avoid the chaos.</p>
+
+    <h3>Gamma-band</h3>
+    <p>Neural oscillations in the 30-80 Hz range, associated with attention and binding. Used here as the "reward pulse" frequency because rhythmic 40 Hz stimulation is highly predictable — high FEP-signal value.</p>
+
+    <h3>Refractory period</h3>
+    <p>The brief interval after a spike during which a neuron can't fire again. Default here: 3 ms. Prevents runaway self-firing and gives spike trains their characteristic rhythm.</p>
+
+    <h3>Homeostatic scaling</h3>
+    <p>Cortex maintains average firing rates within a healthy range by scaling all incoming synapses on a neuron up or down together. Different from STDP (which is local and directional). Here: renormalizes each row of the weight matrix to a target sum after each stimulate() call.</p>
+
+    <h2 id="project">Project terms</h2>
+
+    <h3>Wetware</h3>
+    <p>Biological substrate — either real (living neurons) or simulated (LIF+STDP dish). Contrasted with silicon (traditional CPU/GPU). Used loosely; the project's <code>WetwareBackend</code> Protocol abstracts over both.</p>
+
+    <h3>Substrate</h3>
+    <p>Whatever the computation runs on — the silicon simulator, a CL1 device, a FinalSpark organoid. When we say "the substrate doesn't learn on random topology," we mean this specific dish + STDP configuration; a different substrate (curated topology, real biology) could and should give a different answer.</p>
+
+    <h3>Anti-collapse</h3>
+    <p>The property that the network survives training without collapsing to uniform firing on all outputs. Necessary but not sufficient for learning.</p>
+
+    <h3>Toward-target signed movement</h3>
+    <p>The measure of whether a class's stimulus actually shifts its output distribution toward its "own" target electrodes (versus the other class's). <code>(own_target_share − other_target_share) / total_activity</code>, per class, averaged over classes.</p>
+
+    <h3>Null discriminator</h3>
+    <p>The shuffled-label control. Same everything, only the stimulus→target correspondence destroyed. If the null produces the same or larger toward-target movement as real training, no learning happened. This project's headline finding rests on it.</p>
+
+    <h3>Mode flag</h3>
+    <p>The <code>SIMULATED</code> / <code>CLOUD</code> / <code>PHYSICAL</code> field in every backend response. Must be surfaced in every UI and every downstream persistence path. Conflating a simulated result with a physical one is a category error, not a rounding error.</p>
+
+    <h3>The swap-point</h3>
+    <p><code>CorticalShim</code>. The single class through which any real biological backend binds to the Harness. One env var flips it; nothing else changes.</p>
+
+    <h2 id="discipline">Discipline terms</h2>
+
+    <h3>Anti-marketing frame</h3>
+    <p>The rule that findings are reported as "trained L1 4.30 → 2.50, ~40% degraded but survived, no toward-target movement above shuffled-label null" rather than "network survives training, early results promising, tuning ongoing." Same numbers, opposite framings — the first tells you what happened, the second tells you what you want to hear.</p>
+
+    <h3>xfail(strict=True)</h3>
+    <p>pytest marker meaning "this test is expected to fail; if it unexpectedly passes, hard-fail CI." Used for open commitments — a substrate we know doesn't work yet, but should. When it finally works, the strict marker forces the human to notice and either lock in the new invariant or investigate the false pass.</p>
+
+    <h3>Show vs hold</h3>
+    <p>Kevan's project-wide rule: findings are shareable, methodology is not. A defect gets named; the specific gate/invariant/formula that would fix it is withheld. This BIO repo is entirely on the SHOW side — everything here is designed to be public.</p>
+
+    <h3>Substrate-honest</h3>
+    <p>Framing that describes the substrate at its actual capability, not its aspirational capability. If the simulator doesn't learn, that's the fact; wrapping it in "promising early results" is dishonest. Applied consistently, it costs some near-term optics and buys long-term credibility.</p>
+  </main>
+</body>
+</html>

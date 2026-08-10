@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test discipline · BIO</title>
+  <link rel="stylesheet" href="_ds/shell.css">
+  <link rel="stylesheet" href="_ds/layout.css">
+  <link rel="stylesheet" href="_ds/components.css">
+  <link rel="stylesheet" href="_ds/print.css">
+</head>
+<body data-bio-page="test-discipline">
+  <script src="_ds/nav.js"></script>
+
+  <main class="bio-main">
+    <h1>Test discipline</h1>
+
+    <p>How this project decides what "worked" means. Two rules — one about which failure modes get named, one about how substrate-quality claims are validated. Both rules are cheap; both were expensive to learn.</p>
+
+    <div class="bio-toc" role="navigation" aria-label="On this page">
+      <span class="bio-toc-label">On this page</span>
+      <ol>
+        <li><a href="#one">Rule 1 · Name the failure, twice</a></li>
+        <li><a href="#two">Rule 2 · Substrate claims need a null control</a></li>
+        <li><a href="#suite">The 16-test suite</a></li>
+        <li><a href="#xfail">On xfail(strict=True)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="one">Rule 1 · Name the failure, twice</h2>
+
+    <div class="bio-callout bio-callout-important">
+      <span class="bio-callout-label">Rule</span>
+      For any property the system claims, name it with <strong>two</strong> tests — one guarding against death, one guarding against absence of the property. If only one exists, the other failure mode is silent.
+    </div>
+
+    <p>The pattern: anti-collapse test + toward-target test. Both must be green. Each red points at a different defect class.</p>
+
+    <table>
+      <thead><tr><th>Test</th><th>What it guards against</th><th>Fails when</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Anti-collapse</td>
+          <td>Death — network collapses to uniform firing</td>
+          <td>Trained L1 &lt; 30% of baseline L1</td>
+        </tr>
+        <tr>
+          <td>Toward-target (null discriminator)</td>
+          <td>Absence of learning — decay-with-bias reads as steering</td>
+          <td>Real training doesn't beat shuffled-label null across 10 seeds</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The anti-collapse test alone passes when nothing is learned. It will keep passing when the topology work lands and does nothing. That's why it needs a companion. The pattern generalizes: any claim of the form "X works" needs both "not-X hasn't happened" AND "X specifically has happened, not something that resembles it from outside."</p>
+
+    <h2 id="two">Rule 2 · Substrate claims need a null control</h2>
+
+    <div class="bio-callout bio-callout-important">
+      <span class="bio-callout-label">Rule</span>
+      Every substrate-quality claim needs (a) distribution across ≥10 seeds, not one; (b) a null-hypothesis control that shares everything except the thing being tested; (c) normalization against total activity so decay-with-bias can't disguise itself as steering.
+    </div>
+
+    <p>Origin story: an earlier version of the toward-target test XPASSed on seed 29 with +0.65 signed movement. That was updated in the moment as "the loop is steering." A 10-seed sweep with a shuffled-label null retracted the claim — the null won by a factor of 90×. See <a href="substrate-finding.html">The substrate finding</a>.</p>
+
+    <p>The rule has three parts because each part catches a distinct failure mode:</p>
+
+    <ul>
+      <li><strong>≥10 seeds</strong> — single seeds are inside plausible noise for stochastic networks. Distributions are evidence; values are anecdote.</li>
+      <li><strong>Null control (shuffled labels)</strong> — differentiates "the system produces X in response to Y" from "the system happens to produce X." Same dish, same training, same trials — only the labels destroyed. If the null matches, learning didn't happen.</li>
+      <li><strong>Normalization against total activity</strong> — a decaying network produces smaller absolute values on every metric. Toward-target signed movement can rise in absolute terms while shrinking as a share of total activity. Normalizing catches this.</li>
+    </ul>
+
+    <p>Baking all three into the test itself — not into an analysis notebook — is what keeps the discipline enforceable after the writer leaves.</p>
+
+    <h2 id="suite">The 16-test suite</h2>
+
+    <p>Grouped by what they guard:</p>
+
+    <h3>Substrate mechanics (5)</h3>
+    <ul>
+      <li><code>test_dish_initializes_with_expected_shapes</code></li>
+      <li><code>test_dish_produces_spikes_under_strong_stimulation</code></li>
+      <li><code>test_dish_is_deterministic_for_a_seed</code></li>
+      <li><code>test_stdp_moves_weights_after_repeated_stimulation</code></li>
+      <li><code>test_harness_infer_returns_int_or_minus_one</code></li>
+    </ul>
+
+    <h3>Router (3)</h3>
+    <ul>
+      <li><code>test_router_sends_pattern_tasks_to_wetware</code></li>
+      <li><code>test_router_sends_language_tasks_to_silicon</code></li>
+      <li><code>test_router_defaults_to_silicon_on_no_signal</code></li>
+    </ul>
+
+    <h3>Training + stability (5)</h3>
+    <ul>
+      <li><code>test_fep_trainer_records_stats</code></li>
+      <li><code>test_stimulate_without_plasticity_leaves_weights_unchanged</code></li>
+      <li><code>test_apply_feedback_does_not_write_stdp</code></li>
+      <li><code>test_weight_decay_shrinks_weights</code></li>
+      <li><code>test_homeostatic_scaling_normalizes_row_sums</code></li>
+    </ul>
+
+    <h3>Persistence (1)</h3>
+    <ul>
+      <li><code>test_save_load_roundtrip_preserves_state</code> — bit-identical weights, RNG state restored, subsequent stimulate produces identical spike trajectory</li>
+    </ul>
+
+    <h3>Substrate claims (2)</h3>
+    <ul>
+      <li><code>test_fep_stability_knobs_prevent_catastrophic_collapse</code> <span class="bio-badge bio-badge-pass">passes</span> — anti-collapse</li>
+      <li><code>test_fep_loop_moves_output_toward_target_electrodes</code> <span class="bio-badge bio-badge-xfail">xfail(strict)</span> — null discriminator; flips to assert-pass when curated topology lands</li>
+    </ul>
+
+    <p><strong>Total</strong>: <span class="bio-badge bio-badge-pass">15 pass</span> <span class="bio-badge bio-badge-xfail">1 xfail(strict)</span>. Runtime under 20 seconds including the 10-seed sweep.</p>
+
+    <h2 id="xfail">On xfail(strict=True)</h2>
+
+    <div class="bio-callout bio-callout-note">
+      <span class="bio-callout-label">Why strict</span>
+      <code>@pytest.mark.xfail(strict=True)</code> means the test is expected to fail AND an unexpected pass hard-fails CI. This is the right shape for an open commitment.
+    </div>
+
+    <p>A test marked <code>xfail</code> without <code>strict=True</code> silently accepts either outcome. That is worse than no test at all — it encodes "we don't care about this property" while looking like caring. <code>strict=True</code> says: "when this passes, that IS the event, and CI must fail so the human notices and either removes the xfail marker (locking in the new invariant) or investigates the false pass."</p>
+
+    <p>The toward-target test uses this. When curated topology is added and real training genuinely beats the shuffled-label null, the test will XPASS, CI will fail red, and the next commit removes the xfail marker and turns it into an ordinary assert. The invariant is now enforced going forward.</p>
+
+    <p>This is how the promise stays enforceable across sessions, contributors, and quarters — the test itself carries the commitment, and pytest's strict mode makes silent drift impossible.</p>
+  </main>
+</body>
+</html>

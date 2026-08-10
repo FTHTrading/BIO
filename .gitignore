@@ -1,0 +1,40 @@
+# Editor / OS artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+.tox/
+.venv/
+venv/
+env/
+
+# Local test artifacts
+*.npz
+*.pkl
+data/
+_scratch/
+
+# Node (in case examples grow)
+node_modules/
+package-lock.json
+
+# Do NOT publish internal ops artifacts if someone accidentally drops them here
+_internal/
+**/internal/
+*INTERNAL*
+*.internal.md
+*.local.json
+receipts/
+ledger.jsonl
+*.pre-op-*.bak
