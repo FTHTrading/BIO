@@ -64,7 +64,14 @@
   --bio-shadow-lg:  0 12px 32px rgba(15, 27, 45, 0.16);
 }
 
-/* dark colour scheme — inverts panel + text, keeps accents */
+/* Dark colour scheme — inverts BODY content only. Chrome (mast/nav/foot/KPI
+ * cards / table headers) uses --bio-deep as a background and must STAY dark
+ * navy in both modes; if it inverted, the hard-coded cream text on top
+ * would become cream-on-cream and disappear.
+ *
+ * So: --bio-deep, --bio-deep-2, --bio-deep-3 are NOT overridden here.
+ * Only content-area tokens flip.
+ */
 @media (prefers-color-scheme: dark) {
   :root {
     --bio-fg:         #E9E5D8;
@@ -72,10 +79,18 @@
     --bio-bg:         #0A1220;
     --bio-bg-panel:   #101C30;
     --bio-bg-panel-2: #172641;
-    --bio-line:       rgba(233, 229, 216, 0.14);
-    --bio-line-2:     rgba(233, 229, 216, 0.28);
-    --bio-deep:       #E9E5D8;
-    --bio-deep-2:     #C7C1B0;
-    --bio-deep-3:     #9C978A;
+    --bio-line:       rgba(233, 229, 216, 0.16);
+    --bio-line-2:     rgba(233, 229, 216, 0.30);
+
+    /* Panel-background text needs to be light in dark mode.
+     * Callouts and cards use these; keep them readable. */
+    --bio-soma:       #C7C3B8;
+    --bio-soma-2:     #E9E5D8;
+
+    /* Body links need brighter accents on the near-black background */
+    --bio-teal:       #6BC6C7;
+    --bio-teal-2:     #8FDCDC;
+    --bio-spike:      #FF8449;
+    --bio-spike-2:    #FF9C68;
   }
 }

@@ -147,7 +147,7 @@
 }
 .bio-kpi {
   flex: 1 1 160px;
-  background: var(--bio-deep);
+  background: #0F1B2D;   /* KPI cards always dark; text on top is hardcoded cream */
   color: #F7F5EE;
   padding: 0.9rem 1.1rem;
   border-radius: var(--bio-rad-md);

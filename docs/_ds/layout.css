@@ -70,7 +70,7 @@
 }
 .bio-main pre {
   font-family: var(--bio-mono);
-  background: var(--bio-deep);
+  background: #0F1B2D;   /* pinned dark navy; text on top is hardcoded cream */
   color: #E9E5D8;
   padding: 1rem 1.2rem;
   border-radius: var(--bio-rad-md);
@@ -123,7 +123,7 @@
   border-bottom: 1px solid var(--bio-line);
 }
 .bio-main th {
-  background: var(--bio-deep);
+  background: #0F1B2D;   /* pinned dark navy; text on top is hardcoded cream */
   color: #F7F5EE;
   font-weight: 600;
   text-transform: uppercase;
