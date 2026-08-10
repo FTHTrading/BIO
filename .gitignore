@@ -19,10 +19,10 @@ __pycache__/
 venv/
 env/
 
-# Local test artifacts
+# Local test artifacts (but NOT research/data/ — that's authoritative research data)
 *.npz
 *.pkl
-data/
+/data/
 _scratch/
 
 # Node (in case examples grow)
