@@ -73,6 +73,36 @@
 .bio-badge-pass      { background: rgba(75, 143, 111, 0.16); color: #2E5D48; border-color: var(--bio-jade); }
 .bio-badge-open      { background: rgba(192, 138, 46, 0.16); color: #6A4A15; border-color: var(--bio-amber); }
 
+/* status page semantics — used on the reality-check scorecard */
+.bio-badge-real      { background: rgba(75, 143, 111, 0.22); color: #1F4433; border-color: var(--bio-jade); font-weight: 700; }
+.bio-badge-shape     { background: rgba(110, 59, 122, 0.14); color: #4A2451; border-color: var(--bio-plum); font-weight: 700; }
+.bio-badge-planned   { background: rgba(192, 138, 46, 0.14); color: #6A4A15; border-color: var(--bio-amber); font-weight: 700; }
+.bio-badge-gated     { background: rgba(176, 48, 50, 0.12); color: var(--bio-red); border-color: var(--bio-red); font-weight: 700; }
+.bio-badge-scoped-out{ background: var(--bio-bg-panel-2); color: var(--bio-soma-2); border-color: var(--bio-line-2); font-weight: 700; }
+
+/* status board — a two-column list-with-badge for the scorecard */
+.bio-status-board { margin: 1.4rem 0 2rem; }
+.bio-status-item {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--bio-line);
+  font-family: var(--bio-body-sans);
+  font-size: 0.98rem;
+}
+.bio-status-item:first-child { border-top: 1px solid var(--bio-line); }
+.bio-status-item-label { text-align: right; }
+.bio-status-item-body { color: var(--bio-fg); }
+.bio-status-item-body strong { display: block; margin-bottom: 0.15rem; font-weight: 600; }
+.bio-status-item-body small { display: block; color: var(--bio-fg-muted); font-size: 0.86rem; margin-top: 0.15rem; }
+
+@media (max-width: 620px) {
+  .bio-status-item { grid-template-columns: 1fr; }
+  .bio-status-item-label { text-align: left; }
+}
+
 /* ---- table of contents (in-page) ----------------------------------- */
 
 .bio-toc {

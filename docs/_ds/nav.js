@@ -10,6 +10,7 @@
 (function () {
   const pages = [
     { id: 'index',              href: 'index.html',              label: 'Overview' },
+    { id: 'status',             href: 'status.html',             label: 'Status · what is real' },
     { id: 'architecture',       href: 'architecture.html',       label: 'Architecture' },
     { id: 'substrate-finding',  href: 'substrate-finding.html',  label: 'Substrate finding' },
     { id: 'test-discipline',    href: 'test-discipline.html',    label: 'Test discipline' },

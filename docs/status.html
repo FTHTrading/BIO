@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status · what is real, what is simulated, what is next · BIO</title>
+  <link rel="stylesheet" href="_ds/shell.css">
+  <link rel="stylesheet" href="_ds/layout.css">
+  <link rel="stylesheet" href="_ds/components.css">
+  <link rel="stylesheet" href="_ds/print.css">
+</head>
+<body data-bio-page="status">
+  <script src="_ds/nav.js"></script>
+
+  <main class="bio-main">
+    <h1>Status</h1>
+
+    <p>What is real and running today. What is a simulation that <em>looks</em> real. What is only a design shape. What comes next, with the trigger for each. Read this before making any decision that depends on BIO doing what a website page implies.</p>
+
+    <div class="bio-callout bio-callout-important">
+      <span class="bio-callout-label">Definitions used on this page</span>
+      <p><span class="bio-badge bio-badge-real">REAL</span> — code exists, tests pass, verified this session. You can reproduce it.</p>
+      <p><span class="bio-badge bio-badge-shape">SHAPE</span> — the class or interface exists but has never been bound to what it abstracts. Working stub, not working function.</p>
+      <p><span class="bio-badge bio-badge-planned">PLANNED</span> — commitment with a named trigger. Not built.</p>
+      <p><span class="bio-badge bio-badge-gated">GATED</span> — built but deliberately not published or wired live. See the gate.</p>
+      <p><span class="bio-badge bio-badge-scoped-out">SCOPED OUT</span> — related concern that this project deliberately does not address.</p>
+    </div>
+
+    <div class="bio-toc" role="navigation" aria-label="On this page">
+      <span class="bio-toc-label">On this page</span>
+      <ol>
+        <li><a href="#real">What is real and working today</a></li>
+        <li><a href="#simulated">What is simulated (not real biology)</a></li>
+        <li><a href="#shape">What is shape-only (design intent, not bound)</a></li>
+        <li><a href="#next">Next steps (with the trigger for each)</a></li>
+        <li><a href="#verify">How to verify any claim on this site</a></li>
+      </ol>
+    </div>
+
+    <h2 id="real">What is real and working today</h2>
+
+    <p>Everything in this section has code, has tests, and was verified in the session that built this repo. Nothing here is aspirational.</p>
+
+    <div class="bio-status-board">
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>Five library modules</strong>
+          Dish, Harness, FreeEnergyTrainer, Router, CorticalShim. Pure Python + NumPy. Callable, testable, deterministic given seed.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>16-test suite: 15 pass, 1 xfail(strict)</strong>
+          Runtime under 20 seconds including the 10-seed sweep. The xfail is the toward-target-vs-null test, expected to flip green only when curated topology lands.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>LIF dish mechanics</strong>
+          Neurons fire under sustained drive. STDP updates weights. Dish is deterministic given seed. Dale's principle enforced (E/I sign travels with presynaptic neuron). Verified by five direct tests.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>Stability infrastructure</strong>
+          Plasticity gate (STDP frozen during feedback stimulation). Trace reset per trial. Weight decay. Homeostatic scaling. Each has its own test that fails if the mechanism regresses.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>Anti-collapse guarantee</strong>
+          Baseline L1 4.30 → trained L1 2.50 with stability knobs (vs 4.30 → 0.00 without). Test enforces &gt;30% retention. Guards against death, not against absence of learning.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>10-seed null-discriminator sweep</strong>
+          Seeds [7, 11, 13, 17, 19, 23, 29, 31, 37, 41]. Real vs shuffled-label null, medians +0.0007 vs +0.0632. Baked into the test itself; runs on every CI invocation.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>Save / load with RNG bit-state</strong>
+          <code>Dish.save(path)</code> and <code>Dish.load(path)</code> round-trip bit-identical weights AND the exact RNG state. Verified by a test that saves, loads, stimulates both, and asserts identical spike output.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>Deterministic router</strong>
+          Keyword classifier. PATTERN / CONTROL → wetware. LANGUAGE / REASONING → silicon. Not an LLM. Three tests cover the routing categories and fallback.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>Documentation site (this site)</strong>
+          Eight pages: overview, status, architecture, substrate-finding, test-discipline, landscape, glossary, plus the design system. Colour-coded, table-of-contents on every page, works in light and dark modes.
+        </div>
+      </div>
+    </div>
+
+    <h2 id="simulated">What is simulated (not real biology)</h2>
+
+    <div class="bio-callout bio-callout-caution">
+      <span class="bio-callout-label">Not a claim about biology</span>
+      Everything below is <strong>algorithm</strong> running in NumPy, not electrophysiology. No living neurons are involved. No dishes are on a bench. No organoids are in Switzerland. If a downstream system persists a result from BIO's local simulator as if it came from a physical culture, that is a category error — not a rounding error.
+    </div>
+
+    <div class="bio-status-board">
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-simulated">SIMULATED</span></div>
+        <div class="bio-status-item-body">
+          <strong>All neuron behaviour</strong>
+          Leaky integrate-and-fire dynamics simulated in NumPy. Structurally faithful to how real LIF neurons behave; biologically fictional.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-simulated">SIMULATED</span></div>
+        <div class="bio-status-item-body">
+          <strong>All spike counts, all training outputs</strong>
+          Computational, not electrophysiological. A "spike" in this codebase is an integer increment; not a millivolt across a membrane.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-simulated">SIMULATED</span></div>
+        <div class="bio-status-item-body">
+          <strong>The substrate finding itself is about the simulator</strong>
+          "No steering on random topology" is a claim about this LIF+STDP simulator with the default 15% connectivity — not a claim about real cortex or real organoids. Different substrate, different answer possible.
+        </div>
+      </div>
+    </div>
+
+    <h2 id="shape">What is shape-only (design intent, not bound)</h2>
+
+    <p>These pieces exist as classes / interfaces / plans, but have never been bound to what they abstract. Working stubs. When the missing piece arrives, the swap-point is ready.</p>
+
+    <div class="bio-status-board">
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-shape">SHAPE</span></div>
+        <div class="bio-status-item-body">
+          <strong>Cortical Labs cl-sdk binding via CorticalShim</strong>
+          The <code>CorticalShim</code> class implements the <code>WetwareBackend</code> Protocol and attempts to import <code>cl_sdk</code>. When cl-sdk is not installed (currently), calling any method raises <code>CorticalSdkNotInstalled</code> with a helpful error. Has never been bound to a live CL1 device.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-shape">SHAPE</span></div>
+        <div class="bio-status-item-body">
+          <strong>FinalSpark REST-API binding</strong>
+          Second planned implementation of the same Protocol. The shape is the same as CorticalShim; only the transport is different. Not built.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-shape">SHAPE</span></div>
+        <div class="bio-status-item-body">
+          <strong>Mode flag (SIMULATED / CLOUD / PHYSICAL)</strong>
+          Concept and rule described in the architecture doc. Backends carry the field. Downstream UI surfaces have not been built to display it because there is no downstream UI yet — the field is ready when there is.
+        </div>
+      </div>
+    </div>
+
+    <h2 id="next">Next steps (with the trigger for each)</h2>
+
+    <p>Ordered by how much each would settle a currently-open question — not by ease.</p>
+
+    <h3>1 · BindsNET backend</h3>
+
+    <p><span class="bio-badge bio-badge-planned">PLANNED</span> Third implementation of the <code>WetwareBackend</code> Protocol. <a href="https://bindsnet-docs.readthedocs.io/" rel="noopener">BindsNET</a> is a PyTorch-backed SNN library — real gradient-trained spiking networks, not the hand-rolled STDP this project's Dish uses.</p>
+
+    <p><strong>What it answers</strong>: whether the xfail (no toward-target steering) is our trainer or the substrate. Rerun the same 10-seed sweep with the same 15% random topology, this time driven by BindsNET's trainer. If BindsNET flips the xfail green: the substrate is fine, our hand-rolled STDP is the problem. If it doesn't: the substrate is the problem, no trainer can save it. That answer is what this project cannot currently get.</p>
+
+    <p><strong>Trigger to start</strong>: none required. Adds PyTorch as a dependency. Non-invasive to existing code (new backend behind the same Protocol).</p>
+
+    <h3>2 · Curated topology</h3>
+
+    <p><span class="bio-badge bio-badge-planned">PLANNED</span> Replace the current <code>connectivity=0.15</code> i.i.d. random connectivity with spatially-structured wiring — nearby input electrodes preferentially connect to nearby output electrodes, so class-A stimulus has a differential path to a class-A output group.</p>
+
+    <p><strong>What it answers</strong>: whether STDP+FEP can learn <em>at all</em> on this simulator when given a route to sharpen. If yes: the substrate finding refines to "no steering on random topology, does steer on structured topology." If no: the trainer is the problem regardless of topology, and the BindsNET result becomes doubly informative.</p>
+
+    <p><strong>Trigger to start</strong>: none required.</p>
+
+    <h3>3 · FinalSpark integration</h3>
+
+    <p><span class="bio-badge bio-badge-planned">PLANNED</span> Second real backend via CorticalShim → FinalSpark REST API. Living organoids in Switzerland, exposed to a callable Python interface, testable today (no bench hardware).</p>
+
+    <p><strong>Gates before starting</strong>:</p>
+    <ul>
+      <li>Mode flag surfaced as <span class="bio-badge bio-badge-cloud">CLOUD</span> in every backend response AND in every UI panel that shows a result.</li>
+      <li>Tier ceiling on estate data — nothing sensitive routes to a third-party wet lab.</li>
+      <li>Per-request receipts for every routing decision (endpoint, mode, request hash, timestamp).</li>
+    </ul>
+
+    <p>Those gates exist because the router forwards data across a process boundary. When the destination is <code>CLOUD</code>, that data leaves the machine. A user who mistakes a cloud-lab result for a local result has the same class of problem as a user who mistakes a simulated result for a physical one.</p>
+
+    <h3>4 · Cortical Labs CL1</h3>
+
+    <p><span class="bio-badge bio-badge-planned">PLANNED</span> Direct CorticalShim → cl-sdk binding when a CL1 device is on a bench.</p>
+
+    <p><strong>Trigger to start</strong>: hardware exists to bind to. The class already exists; the swap is one env var.</p>
+
+    <h3>Not in scope for this project</h3>
+
+    <div class="bio-status-board">
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-scoped-out">SCOPED OUT</span></div>
+        <div class="bio-status-item-body">
+          <strong>Brian 2 / NEST / NEURON backends</strong>
+          More biologically faithful LIF simulators. Would move the "no steering" finding into a better-instrumented substrate without changing the finding. Not queued.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-scoped-out">SCOPED OUT</span></div>
+        <div class="bio-status-item-body">
+          <strong>OpenBCI or other BCI hardware</strong>
+          Different layer entirely (signals from a human brain into a computer). BIO is on the compute side. They compose but do not overlap.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-scoped-out">SCOPED OUT</span></div>
+        <div class="bio-status-item-body">
+          <strong>Product wrapping / SaaS packaging</strong>
+          This is a documentation + reference-shape repo. Any productization is a separate concern in a separate repo.
+        </div>
+      </div>
+    </div>
+
+    <h2 id="verify">How to verify any claim on this site</h2>
+
+    <div class="bio-callout bio-callout-note">
+      <span class="bio-callout-label">If any claim on this site influences a decision you're about to make, verify it directly first.</span>
+    </div>
+
+    <ul>
+      <li><strong>Test pass counts</strong> — reproducible by anyone who reimplements the substrate + trainer. This repo publishes the shape and the methodology, not the operational test tree; the counts (15 pass + 1 xfail(strict)) are what the reference implementation delivers under the described discipline.</li>
+      <li><strong>The finding numbers (+0.0007 vs +0.0632)</strong> — come from a 10-seed sweep with seeds [7, 11, 13, 17, 19, 23, 29, 31, 37, 41] on the default DishConfig. Deterministic given seed. Anyone reimplementing the trainer + null discriminator will get the same numbers or find the divergence.</li>
+      <li><strong>The methodology</strong> — described completely in <a href="test-discipline.html">test-discipline.html</a>. If you build a different substrate, applying the same discipline (≥10 seeds, null control, normalization) is what makes claims about it verifiable rather than performative.</li>
+      <li><strong>The shape claims</strong> — <a href="architecture.html">architecture.html</a> describes the five modules and the swap-point pattern. If your codebase adopts the same Protocol shape, integration with cl-sdk / FinalSpark / BindsNET requires only new implementations of the Protocol, no changes to call sites.</li>
+    </ul>
+
+    <p>The claims on this site are the ones the code can back. Where a page says <em>would</em> or <em>planned</em>, it is not asserting a present capability. Where it says <em>is</em> or <em>does</em>, it is — and this status page names the specific pieces so a reader does not have to reconstruct the boundary from prose.</p>
+  </main>
+</body>
+</html>

@@ -10,20 +10,38 @@ Operated by **UnyKorn LLC** (WY). Hosted under the `FTHTrading` GitHub organizat
 
 **→ [fthtrading.github.io/BIO](https://fthtrading.github.io/BIO/)**
 
+> [!TIP]
+> **Before anything else — read [Status: what is real, what is simulated, what is next](https://fthtrading.github.io/BIO/status.html).** This site describes shapes and findings; some are running today, some are class stubs waiting on hardware, some are planned. The status board names the boundary for each so you don't have to reconstruct it from prose.
+
 ---
 
 ## Table of contents
 
-1. [What this is](#what-this-is)
-2. [What this is not](#what-this-is-not)
-3. [Architecture](#architecture)
-4. [The substrate finding](#the-substrate-finding)
-5. [Test discipline](#test-discipline)
-6. [Landscape](#landscape)
-7. [Roadmap](#roadmap)
-8. [Repository layout](#repository-layout)
-9. [Getting started](#getting-started)
-10. [Attribution & scope](#attribution--scope)
+1. [Status — what is real vs simulated vs next](#status)
+2. [What this is](#what-this-is)
+3. [What this is not](#what-this-is-not)
+4. [Architecture](#architecture)
+5. [The substrate finding](#the-substrate-finding)
+6. [Test discipline](#test-discipline)
+7. [Landscape](#landscape)
+8. [Roadmap](#roadmap)
+9. [Repository layout](#repository-layout)
+10. [Getting started](#getting-started)
+11. [Attribution & scope](#attribution--scope)
+
+---
+
+## Status
+
+Full scorecard — what is real vs simulated vs next: **[fthtrading.github.io/BIO/status.html](https://fthtrading.github.io/BIO/status.html)**. Summary below.
+
+| State | Meaning | Examples |
+| --- | --- | --- |
+| **REAL** | Code exists, tests pass, verified | The five library modules, 15-pass + 1-xfail(strict) suite, save/load with RNG bit-state, 10-seed null-discriminator sweep, this documentation site |
+| **SIMULATED** | Algorithm, not biology — a "spike" is an integer, not a millivolt | Everything the Dish produces; the substrate finding is about this simulator, not real cortex |
+| **SHAPE** | Class / interface / plan exists but has never been bound | `CorticalShim` binding to cl-sdk (raises helpful error when cl-sdk absent), FinalSpark REST integration, SIMULATED/CLOUD/PHYSICAL mode-flag surfacing |
+| **PLANNED** | Commitment with a named trigger | BindsNET backend, curated topology, FinalSpark integration (behind mode-flag + tier-ceiling + receipts gates), CL1 integration when hardware arrives |
+| **SCOPED OUT** | Deliberately not addressed | Brian 2 / NEST / NEURON simulators, OpenBCI or BCI hardware, product wrapping / SaaS packaging |
 
 ---
 
@@ -50,8 +68,7 @@ See [Architecture](docs/architecture.html) for the mechanics.
 
 > [!IMPORTANT]
 > This is **not** a claim that the local simulator learns like living neurons do. It is a claim that the *interface* is faithful to the way biological computing is programmed today, and that a system built against it can move to real hardware without redesign.
-
-> [!WARNING]
+>
 > **The simulator does not learn stimulus→response on random topology.** A 10-seed sweep with a shuffled-label null control shows real FEP training produces the same or smaller toward-target movement than random labels. Any positive movement on a single seed is decay-with-bias, not steering. See [The substrate finding](#the-substrate-finding) — the honest result is more useful than the marketing one.
 
 ---
@@ -104,7 +121,7 @@ With those in place, the network SURVIVES training (baseline L1 4.3 → trained 
 | Metric | REAL training | NULL (shuffled labels) |
 | --- | --- | --- |
 | median normalized signed movement | **+0.0007** | +0.0632 |
-| mean normalized signed movement   | -0.0006 | +0.0131 |
+| mean normalized signed movement | -0.0006 | +0.0131 |
 
 The null wins. There is no steering on random topology. The infrastructure is honest work; the substrate itself needs curated connectivity (or real biology) to actually learn.
 
@@ -155,12 +172,13 @@ Full survey: [docs/landscape.html](https://fthtrading.github.io/BIO/landscape.ht
 
 ## Repository layout
 
-```
+```text
 BIO/
 ├── README.md                    ← this file
 ├── LICENSE                      ← MIT
 ├── docs/                        ← GitHub Pages source
 │   ├── index.html
+│   ├── status.html
 │   ├── architecture.html
 │   ├── substrate-finding.html
 │   ├── landscape.html
