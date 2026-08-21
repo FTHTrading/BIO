@@ -27,7 +27,7 @@
       <div class="bio-mast-inner">
         <a href="index.html">
           <div class="bio-title">BIO <span class="bio-title-accent">·</span> substrate-honest biological computing</div>
-          <div class="bio-sub">operated by UnyKorn LLC · hosted under FTHTrading</div>
+          <div class="bio-sub">operated by UnyKorn LLC · bio.unykorn.ai</div>
         </a>
       </div>
     </header>
@@ -49,10 +49,12 @@
       <div class="bio-foot-inner">
         <div>
           <div>© 2026 <strong>UnyKorn LLC</strong> · MIT licensed</div>
-          <small>Hosted under the FTHTrading GitHub organization. GitHub org is the host, not the brand.</small>
+          <small>Hosted at <strong>bio.unykorn.ai</strong> · Hosted under FTHTrading GitHub organization.</small>
         </div>
         <div style="text-align: right;">
           <div>
+            <a href="https://bio.unykorn.ai">bio.unykorn.ai</a>
+            &nbsp;·&nbsp;
             <a href="https://github.com/FTHTrading/BIO">github.com/FTHTrading/BIO</a>
             &nbsp;·&nbsp;
             <a href="https://github.com/FTHTrading/BIO/issues">Issues</a>
