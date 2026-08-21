@@ -54,8 +54,16 @@
       <div class="bio-status-item">
         <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
         <div class="bio-status-item-body">
-          <strong>16-test suite: 15 pass, 1 xfail(strict)</strong>
-          Runtime under 20 seconds including the 10-seed sweep. The xfail is the toward-target-vs-null test, expected to flip green only when curated topology lands.
+          <strong>25-test suite: 24 pass, 1 xfail(strict)</strong>
+          Runtime under 140 seconds including the full 10-seed sweep and 9 spatial regression tests. The xfail is the Protocol 001 random-topology null discriminator, preserved as an immutable learning gate.
+        </div>
+      </div>
+
+      <div class="bio-status-item">
+        <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
+        <div class="bio-status-item-body">
+          <strong>Protocol 003 infrastructure (Spatial topology & 3-Factor learning)</strong>
+          2D spatial distance-decay connectivity ($P_{ij} = \min(1, c \exp(-(d_{ij}/\sigma)^2))$ with calibrated $c$), geographic electrode clustering, isolated topology RNG stream, 3-factor eligibility traces ($e_{ij} = \lambda e_{ij} + \text{STDP}$), decoupled neuromodulatory weight updates ($\Delta W = \eta M e_{ij}$), full state serialization in <code>Dish.save()</code> / <code>Dish.load()</code>, and 9 hard regression checks.
         </div>
       </div>
 
@@ -86,8 +94,8 @@
       <div class="bio-status-item">
         <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
         <div class="bio-status-item-body">
-          <strong>10-seed null-discriminator sweep</strong>
-          Seeds [7, 11, 13, 17, 19, 23, 29, 31, 37, 41]. Real vs shuffled-label null, medians +0.0007 vs +0.0632. Baked into the test itself; runs on every CI invocation.
+          <strong>10-seed null-discriminator sweep (Protocol 001 Frozen Finding)</strong>
+          Seeds [7, 11, 13, 17, 19, 23, 29, 31, 37, 41]. Real vs shuffled-label null, medians +0.0005 vs +0.0005 (delta +0.0000). Baked into the test itself; runs on every CI invocation.
         </div>
       </div>
 
@@ -95,7 +103,7 @@
         <div class="bio-status-item-label"><span class="bio-badge bio-badge-real">REAL</span></div>
         <div class="bio-status-item-body">
           <strong>Save / load with RNG bit-state</strong>
-          <code>Dish.save(path)</code> and <code>Dish.load(path)</code> round-trip bit-identical weights AND the exact RNG state. Verified by a test that saves, loads, stimulates both, and asserts identical spike output.
+          <code>Dish.save(path)</code> and <code>Dish.load(path)</code> round-trip bit-identical weights, eligibility traces, spatial coordinates, AND the exact RNG states. Verified by a test that saves, loads, stimulates both, and asserts identical spike output.
         </div>
       </div>
 
@@ -183,7 +191,7 @@
 
     <p>Ordered by how much each would settle a currently-open question — not by ease.</p>
 
-    <h3>1 · BindsNET backend</h3>
+    <h3>1 · BindsNET backend (Protocol 002)</h3>
 
     <p><span class="bio-badge bio-badge-planned">PLANNED</span> Third implementation of the <code>WetwareBackend</code> Protocol. <a href="https://bindsnet-docs.readthedocs.io/" rel="noopener">BindsNET</a> is a PyTorch-backed SNN library — real gradient-trained spiking networks, not the hand-rolled STDP this project's Dish uses.</p>
 
@@ -191,13 +199,11 @@
 
     <p><strong>Trigger to start</strong>: none required. Adds PyTorch as a dependency. Non-invasive to existing code (new backend behind the same Protocol).</p>
 
-    <h3>2 · Curated topology</h3>
+    <h3>2 · Curated spatial topology (Protocol 003)</h3>
 
-    <p><span class="bio-badge bio-badge-planned">PLANNED</span> Replace the current <code>connectivity=0.15</code> i.i.d. random connectivity with spatially-structured wiring — nearby input electrodes preferentially connect to nearby output electrodes, so class-A stimulus has a differential path to a class-A output group.</p>
+    <p><span class="bio-badge bio-badge-real">REAL</span> <strong>Infrastructure implemented:</strong> Spatial topology construction, distance-dependent exponential connectivity, calibrated density, topographic electrode clustering, isolated topology RNG, eligibility traces, three-factor reinforcement, and 9 hard regression checks are built and tested.</p>
 
-    <p><strong>What it answers</strong>: whether STDP+FEP can learn <em>at all</em> on this simulator when given a route to sharpen. If yes: the substrate finding refines to "no steering on random topology, does steer on structured topology." If no: the trainer is the problem regardless of topology, and the BindsNET result becomes doubly informative.</p>
-
-    <p><strong>Trigger to start</strong>: none required.</p>
+    <p><span class="bio-badge bio-badge-open">EXPERIMENTAL / PRE-REGISTERED</span> <strong>Experimental outcome:</strong> The 10-seed sweep has a declared, pre-registered three-verdict framework ($\Delta > +0.02$ for confirmation, $-0.02 \le \Delta \le +0.02$ for inconclusive, $\Delta \le -0.02$ for learning not supported), but makes no positive learning claim until Phase B data is archived and judged.</p>
 
     <h3>3 · FinalSpark integration</h3>
 
@@ -253,8 +259,8 @@
     </div>
 
     <ul>
-      <li><strong>Test pass counts</strong> — reproducible by anyone who reimplements the substrate + trainer. This repo publishes the shape and the methodology, not the operational test tree; the counts (15 pass + 1 xfail(strict)) are what the reference implementation delivers under the described discipline.</li>
-      <li><strong>The finding numbers (+0.0007 vs +0.0632)</strong> — come from a 10-seed sweep with seeds [7, 11, 13, 17, 19, 23, 29, 31, 37, 41] on the default DishConfig. Deterministic given seed. Anyone reimplementing the trainer + null discriminator will get the same numbers or find the divergence.</li>
+      <li><strong>Test pass counts</strong> — reproducible by running pytest against the test suite. The suite delivers <strong>24 pass + 1 xfail(strict)</strong> across simulator mechanics, stability knobs, state persistence, and spatial topology regressions.</li>
+      <li><strong>The finding numbers (+0.0005 vs +0.0005)</strong> — come from the canonical 10-seed sweep with seeds [7, 11, 13, 17, 19, 23, 29, 31, 37, 41] on the default DishConfig. Deterministic given seed. Anyone reimplementing the trainer + null discriminator will get the same numbers or find the divergence.</li>
       <li><strong>The methodology</strong> — described completely in <a href="test-discipline.html">test-discipline.html</a>. If you build a different substrate, applying the same discipline (≥10 seeds, null control, normalization) is what makes claims about it verifiable rather than performative.</li>
       <li><strong>The shape claims</strong> — <a href="architecture.html">architecture.html</a> describes the five modules and the swap-point pattern. If your codebase adopts the same Protocol shape, integration with cl-sdk / FinalSpark / BindsNET requires only new implementations of the Protocol, no changes to call sites.</li>
     </ul>

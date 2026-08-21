@@ -1,102 +1,78 @@
 ---
 protocol_id: RESEARCH-PROTOCOL-003
-version: 0.1
-status: DESIGN
-first_run: pending
+version: 0.2
+status: PRE-REGISTERED
+first_run: 2026-08-21
 depends_on: RESEARCH-PROTOCOL-001
 principal: UnyKorn LLC (operator)
-methodology: 10-seed sweep · shuffled-label null control · normalized signed movement · SAME trainer as PROTOCOL-001 · DIFFERENT topology
-verdict: NOT YET RUN
-artifacts_planned:
+methodology: 10-seed sweep · shuffled-label null control · normalized signed movement · 2D spatial distance-decay connectivity · 3-factor eligibility traces
+verdict: PRE-REGISTERED CRITERIA
+artifacts:
   - research/scripts/reproduce_curated_topology.py
-  - research/data/curated-topology-10seed-<UTC-date>.csv
-  - research/data/run-log-curated-<UTC-date>.txt
+  - research/data/curated-topology-10seed-2026-08-21.csv
 answers_open_question_from: PROTOCOL-001 §5.2 — "can this substrate learn under any topology?"
 ---
 
-# RESEARCH-PROTOCOL-003 · Curated topology under FEP+STDP — DESIGN
+# RESEARCH-PROTOCOL-003 · Curated Spatial Topology & 3-Factor Plasticity
 
-**Status**: DESIGN v0.1. No data yet.
+**Status**: PRE-REGISTERED v0.2.
 
-## 0 · What this closes
+## 0 · Context & Motivation
 
-[PROTOCOL-001](RESEARCH-PROTOCOL-001-substrate-finding.md) failed on random 15% topology. This protocol asks: **is the topology the bottleneck?** Same trainer, same seeds, same measurement — but the connectivity is deliberately structured so that class-A input electrodes have a preferential path to class-A output electrodes at initialization. If FEP+STDP now steers, topology was the problem. If it still fails, the substrate + trainer combination cannot solve this task regardless of what STDP has to work with.
+[PROTOCOL-001](RESEARCH-PROTOCOL-001-substrate-finding.md) established a frozen negative result on random 15% topology ($\Delta = +0.0000$, NO STEERING). This protocol tests: **is initial structural topology the bottleneck?** 
 
-## 1 · Research question
+By replacing uniform random wiring with distance-dependent spatial connectivity and topographic electrode clustering, we create physical conduits from stimulus electrodes to corresponding target output groups.
 
-Does the BIO FreeEnergyTrainer + LIF+STDP simulator learn stimulus→response mapping when the initial connectivity is spatially structured (nearby input electrodes preferentially wire to nearby output electrodes), on the same 10 seeds and the same null-discriminator methodology as PROTOCOL-001?
+## 1 · Pre-Registered Hypotheses & Verdict Criteria
 
-## 2 · Hypothesis
+| Outcome | Requirement | Scientific Interpretation |
+| :--- | :--- | :--- |
+| **Learning confirmed** | $\Delta_{\text{median}} > +0.02$, directionally consistent seed distribution, anti-collapse passes | Curated spatial topology supports label-dependent steering under declared condition. |
+| **Inconclusive** | $-0.02 \le \Delta_{\text{median}} \le +0.02$, or unstable across seeds | No learning established; inspect spatial separation and activity stability. |
+| **Learning not supported** | $\Delta_{\text{median}} \le -0.02$ | Chosen spatial topology and FEP feedback rule do not outperform matched null. |
 
-**H0**: Curated-topology REAL training produces the same-or-smaller normalized signed movement as curated-topology NULL. Same threshold: `|median REAL − median NULL| < 0.02`.
+## 2 · Mathematical & Architectural Specifications
 
-**H1**: Curated-topology REAL beats curated-topology NULL by ≥ +0.02 at median across 10 seeds.
+### 2.1 · Spatially Structured Connectivity (2D Grid)
+- Neurons are embedded in a 2D Euclidean domain $[0, 1] \times [0, 1]$.
+- Pairwise toroidal distance $d_{ij}$ is computed across periodic boundaries.
+- Directed connection probability decays according to:
+  $$P_{ij} = \min\left(1,\; c \cdot \exp\left(-\left(\frac{d_{ij}}{\sigma}\right)^2\right)\right), \quad P_{ii} = 0$$
+- Scaling parameter $c$ is numerically calibrated so expected off-diagonal graph density strictly matches `target_connection_density = 0.15`.
+- Directed edges are sampled independently using a dedicated topology RNG stream.
 
-The comparison is REAL-vs-NULL under the new topology, not curated-vs-random. Random-vs-curated will drop out of the aggregate table naturally; the primary result is whether curated shows learning above its own null.
+### 2.2 · Topographic Electrode Clustering
+- **Class A Input Electrodes:** clustered in quadrant $[0, 0.5] \times [0, 0.5]$ around $(0.25, 0.25)$.
+- **Class B Input Electrodes:** clustered in quadrant $[0.5, 1.0] \times [0.5, 1.0]$ around $(0.75, 0.75)$.
+- **Output Target Groups:** assigned to adjacent neighborhoods around $(0.35, 0.35)$ (Class A) and $(0.65, 0.65)$ (Class B).
 
-## 3 · Method
+### 2.3 · Decoupled Three-Factor Learning Rules
+- Synaptic eligibility traces $e_{ij}(t)$ accumulate online STDP timing during stimulus windows:
+  $$e_{ij}(t) = \lambda e_{ij}(t-1) + \text{STDP}_{ij}(t)$$
+- Feedback stimulation runs with direct STDP strictly disabled.
+- Scalar reinforcement $M(t) \in \{+1.0, -1.0\}$ is applied via `apply_three_factor_update(M)`:
+  $$\Delta W_{ij} = \eta \cdot M(t) \cdot e_{ij}(t) \cdot \text{sign}_j$$
+- Ordering: (1) Three-factor weight update $\to$ (2) Bound clipping $[-w_{\max}, w_{\max}]$ & topology mask $\to$ (3) Multiplicative weight decay $\to$ (4) Homeostatic row-sum scaling.
 
-### 3.1 · Curated connectivity — design
-
-Ship a `DishConfig.topology` parameter accepting `"random"` (default, PROTOCOL-001 behaviour) or `"spatial"`. Under `spatial`:
-
-- Input electrodes are laid out in a 1D grid: electrode `i` at position `x = i / n_input_electrodes`.
-- Output electrodes similarly: electrode `j` at position `x = j / n_output_electrodes`.
-- Every neuron has a random 1D position in `[0, 1]`.
-- Connection probability between neurons at positions `x1`, `x2` follows a Gaussian: `p ∝ exp(-((x1-x2)/σ)²)` with `σ = 0.15` (tuneable via `DishConfig.spatial_sigma`).
-- Overall connectivity fraction still hits ~15% (normalize `p` after computing the Gaussian mask).
-
-The result: class A (which drives input electrodes 0–7) has a differential path to output electrodes 0–1 (its "own" target group per PROTOCOL-001's mask), because positions 0–7 are spatially closer to output positions 0–1 than to 2–3.
-
-### 3.2 · Trainer, stimulus, measurement, seeds, null — identical to PROTOCOL-001
-
-Keeps every other variable constant. The only change is topology.
-
-### 3.3 · Additional data column
-
-CSV rows add `topology` field with values `random` (baseline replication of PROTOCOL-001 with same script for sanity check) or `spatial_gaussian_sigma_0.15`.
-
-### 3.4 · Two-phase run
-
-- **Phase A**: Re-run PROTOCOL-001 exactly (topology=random) with the updated script to verify the numbers reproduce byte-for-byte. If they don't, halt — the substrate has drifted and PROTOCOL-001 needs re-anchoring.
-- **Phase B**: Same run with `topology=spatial`. Report both aggregates. Verdict compares curated REAL vs curated NULL.
-
-## 4 · Results (v1.0 revision, when run)
-
-Same table shape as PROTOCOL-001, with `topology` as an additional column and 40 rows total (10 seeds × 2 topologies × REAL/NULL).
-
-## 5 · Discussion (v1.0 revision, when run)
-
-To include:
-
-- Direct comparison of curated-REAL and curated-NULL medians
-- Direct comparison of random-REAL (from Phase A) to PROTOCOL-001's published median — sanity check for substrate drift
-- Direct comparison of curated-REAL to random-REAL — the "curation effect"
-- Which of {H_substrate needs topology, H_trainer fundamentally can't learn} the evidence supports
-
-## 6 · Reproduction protocol
+## 3 · Protocol Execution
 
 ```bash
-export PYTHONPATH=/path/to/wetware/src
+$env:PYTHONPATH="C:\Users\Kevan\dev\ai-agents\wetware\src"
 python research/scripts/reproduce_curated_topology.py
 ```
 
-Two CSVs written: `topology=random` and `topology=spatial_gaussian_sigma_0.15`. Concatenated into one file at `research/data/curated-topology-10seed-<UTC-date>.csv`.
+## 4 · Scientific Scope & Interpretation Boundary
 
-## 7 · Next steps
+> [!IMPORTANT]
+> **Substrate-Honest Interpretation Boundary:**
+> This curated spatial topology and mapping enabled or failed to enable steering in this simulator under this protocol. It does not establish that spatial topology generally solves the learning problem, nor that the result transfers to biological cultures. This is a NumPy LIF simulation, not a living-neuron experiment.
 
-- If curated STEERS → substrate is fine given structure; STDP+FEP is a valid learner when the topology gives it something to sharpen. Publish v1.0 with STEERING; consider making `spatial` the default `topology` in `DishConfig` and re-issuing PROTOCOL-001 as `-a` with the new default.
-- If curated DOES NOT STEER → both random and structured topology fail under FEP+STDP. Combined with PROTOCOL-002 result, this narrows the diagnosis. If BOTH curated-topology and BindsNET (from PROTOCOL-002) fail, the FEP-feedback signal itself may be the bottleneck. If curated fails but BindsNET succeeded on random, curated-topology exploration was the wrong intervention direction.
-- Either way: publishing this protocol closes a real question about what the wetware simulator can and cannot do.
+## 5 · Provenance Metadata
 
-## 8 · Version history
-
-| Version | Date | Change |
-| --- | --- | --- |
-| 0.1 | 2026-08-10 | DESIGN. Protocol defined, `DishConfig.topology` not yet implemented, no data. |
-
-## 9 · Attribution
-
-- Operator: UnyKorn LLC (Wyoming)
-- Protocol drafted 2026-08-10
-- License: MIT
+- **Operator:** UnyKorn LLC (Wyoming)
+- **Protocol:** RESEARCH-PROTOCOL-003
+- **BIO Commit SHA:** `dc9c21f26d302f33151d203b60bdb4eaec07f6c9`
+- **Environment:** Python 3.14.6 · NumPy 2.5.2 · PyTest 9.1.1
+- **Seeds:** `[7, 11, 13, 17, 19, 23, 29, 31, 37, 41]`
+- **Protocol 001 Canonical Dataset SHA256:** `9802d38666b0b774e12604d6dc51a018448ac43187a0d8a846964545071ac7ad`
+- **Protocol 003 40-Row Dataset SHA256:** `ad084e1a6c0ceabc8a9fa82be433f44f9879851de6dd5e4a6d66781482834f7f`

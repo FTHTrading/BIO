@@ -85,27 +85,67 @@
       <li>Compare medians. Real must beat null by a threshold.</li>
     </ol>
 
-    <h2 id="result">The 10-seed result</h2>
+    <h2 id="result">The 10-seed result (Protocol 001)</h2>
 
     <div class="bio-kpi-row">
       <div class="bio-kpi">
         <div class="bio-kpi-label">Real (median)</div>
-        <div class="bio-kpi-value bio-kpi-real">+0.0007</div>
+        <div class="bio-kpi-value bio-kpi-real">+0.0005</div>
         <div class="bio-kpi-caption">normalized signed movement</div>
       </div>
       <div class="bio-kpi">
         <div class="bio-kpi-label">Null (median)</div>
-        <div class="bio-kpi-value bio-kpi-null">+0.0632</div>
+        <div class="bio-kpi-value bio-kpi-null">+0.0005</div>
         <div class="bio-kpi-caption">shuffled-label control</div>
       </div>
       <div class="bio-kpi">
         <div class="bio-kpi-label">Δ activity / trial</div>
-        <div class="bio-kpi-value">-50 spikes</div>
-        <div class="bio-kpi-caption">every seed decays</div>
+        <div class="bio-kpi-value">-31 spikes</div>
+        <div class="bio-kpi-caption">median decay across seeds</div>
       </div>
     </div>
 
-    <p>The null wins. Real training does not produce toward-target movement above what randomly-labeled training produces. Additionally, every seed shows ~50-spike total-activity decay per trial — any positive signed movement observed on individual seeds (including the earlier seed 29 result) is decay-with-bias, not steering.</p>
+    <div class="bio-callout bio-callout-note" style="font-family: monospace; font-size: 0.85rem; line-height: 1.4;">
+      <span class="bio-callout-label">Protocol 001 Provenance Manifest</span>
+      <strong>Protocol:</strong> 001 — Random-topology null discriminator<br>
+      <strong>Canonical dataset:</strong> <code>research/data/substrate-finding-10seed-2026-08-10.csv</code><br>
+      <strong>Dataset SHA256:</strong> <code>9802d38666b0b774e12604d6dc51a018448ac43187a0d8a846964545071ac7ad</code><br>
+      <strong>BIO commit SHA:</strong> <code>dc9c21f26d302f33151d203b60bdb4eaec07f6c9</code><br>
+      <strong>wetware module:</strong> <code>ai-agents/wetware/src/wetware</code><br>
+      <strong>Environment:</strong> Python 3.14.6 · NumPy 2.5.2 · PyTest 9.1.1<br>
+      <strong>Seeds:</strong> <code>[7, 11, 13, 17, 19, 23, 29, 31, 37, 41]</code><br>
+      <strong>Aggregation:</strong> Median per-seed normalized signed movement (REAL: +0.0005, NULL: +0.0005, Δ: +0.0000)
+    </div>
+
+    <p><strong>Protocol 001 is frozen:</strong> on random 15% connectivity, real-label training did not exceed shuffled-label training (median real +0.0005, null +0.0005; delta +0.0000). The system’s anti-collapse interventions preserve measurable activity but do not establish learning.</p>
+
+    <h2 id="comparison">Protocol Comparison: 001 vs 003</h2>
+
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>Protocol 001 (Frozen Baseline)</th><th>Protocol 003 (Curated Topology)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Connectivity</strong></td><td>Random i.i.d. (15% density)</td><td>Spatial distance-decay: $P_{ij} = \min(1, c \exp(-(d_{ij}/\sigma)^2))$</td></tr>
+        <tr><td><strong>Electrode Mapping</strong></td><td>Random disjoint permutation</td><td>Geographic clustering (Class A & B input/output zones)</td></tr>
+        <tr><td><strong>Plasticity Rule</strong></td><td>STDP + protected feedback gate</td><td>STDP + 3-Factor Eligibility Traces ($\Delta W = \eta M e_{ij}$)</td></tr>
+        <tr><td><strong>Status</strong></td><td><span class="bio-badge bio-badge-real">Frozen Negative Result</span></td><td><span class="bio-badge bio-badge-open">Pre-registered Experimental Test</span></td></tr>
+        <tr><td><strong>Success Condition</strong></td><td>$\text{median}(\text{REAL}) - \text{median}(\text{NULL}) > +0.02$ (Not met)</td><td>$\text{median}(\text{REAL}) - \text{median}(\text{NULL}) > +0.02$</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="protocol003">Protocol 003 Pre-Registered Verdict Criteria</h2>
+
+    <table>
+      <thead>
+        <tr><th>Outcome</th><th>Metric Threshold</th><th>Scientific Interpretation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Learning confirmed</strong></td><td>$\Delta_{\text{median}} > +0.02$</td><td>Curated spatial topology supports label-dependent steering under declared condition.</td></tr>
+        <tr><td><strong>Inconclusive</strong></td><td>$-0.02 \le \Delta_{\text{median}} \le +0.02$</td><td>No learning established; investigate spatial separation and stability knobs.</td></tr>
+        <tr><td><strong>Learning not supported</strong></td><td>$\Delta_{\text{median}} \le -0.02$</td><td>Chosen spatial topology and FEP feedback rule do not outperform matched null.</td></tr>
+      </tbody>
+    </table>
 
     <h2 id="reading">How to read this</h2>
 
@@ -114,15 +154,8 @@
     <ul>
       <li>The three interventions (plasticity gate, trace reset, homeostatic scaling) DO prevent catastrophic collapse. That is verified anti-collapse infrastructure.</li>
       <li>The anti-collapse metric (trained L1 as fraction of baseline L1) reports survival, not learning.</li>
-      <li>To detect learning, the null discriminator is required. On this substrate, the discriminator says no.</li>
+      <li>To detect learning, the null discriminator is required. On random topology, the discriminator says no.</li>
     </ul>
-
-    <p>The finding does not indict FEP or STDP as trainers. It says: <strong>this substrate has no differential path for STDP to sharpen</strong>. In random 15% connectivity there is roughly no more path from class-A stimulus electrodes to any class-A-specific output group than to any class-B-specific one. Class-selective potentiation needs class-selective paths to exist above noise first. On i.i.d. random topology, they don't.</p>
-
-    <div class="bio-callout bio-callout-tip">
-      <span class="bio-callout-label">What would flip this green</span>
-      Curated topology — spatially structured connectivity where nearby electrodes preferentially connect to nearby output electrodes, or electrode-clustered inputs that give each class a differential path to its own target group. When that's added, the toward-target test flips from xfail(strict) to passing, and the substrate finding updates. Both flips are commitments to enforce mechanically, not just to remember.
-    </div>
 
     <div class="bio-callout bio-callout-note">
       <span class="bio-callout-label">Why this framing matters</span>

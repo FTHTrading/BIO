@@ -105,18 +105,18 @@
     <div class="bio-kpi-row">
       <div class="bio-kpi">
         <div class="bio-kpi-label">Real training</div>
-        <div class="bio-kpi-value bio-kpi-real">+0.0007</div>
+        <div class="bio-kpi-value bio-kpi-real">+0.0005</div>
         <div class="bio-kpi-caption">median normalized signed movement</div>
       </div>
       <div class="bio-kpi">
         <div class="bio-kpi-label">Shuffled labels (null)</div>
-        <div class="bio-kpi-value bio-kpi-null">+0.0632</div>
-        <div class="bio-kpi-caption">null median · null wins</div>
+        <div class="bio-kpi-value bio-kpi-null">+0.0005</div>
+        <div class="bio-kpi-caption">null median · no steering</div>
       </div>
       <div class="bio-kpi">
         <div class="bio-kpi-label">Total activity Δ / trial</div>
-        <div class="bio-kpi-value">-50 spikes</div>
-        <div class="bio-kpi-caption">every seed shows decay</div>
+        <div class="bio-kpi-value">-31 spikes</div>
+        <div class="bio-kpi-caption">median decay across seeds</div>
       </div>
     </div>
 
@@ -127,9 +127,9 @@
     <h2 id="status">Current status</h2>
 
     <ul>
-      <li><span class="bio-badge bio-badge-pass">15 pass</span> <span class="bio-badge bio-badge-xfail">1 xfail (strict)</span> — 16-test suite; the xfail is the toward-target-vs-null test, expected to flip green when curated topology lands.</li>
+      <li><span class="bio-badge bio-badge-pass">24 pass</span> <span class="bio-badge bio-badge-xfail">1 xfail (strict)</span> — 25-test suite across simulator dynamics, stability knobs, state persistence, and spatial topology regressions; the xfail is the Protocol 001 random-topology learning gate.</li>
       <li><span class="bio-badge bio-badge-simulated">SIMULATED</span> — local LIF backend. Set <code>WETWARE_BACKEND=cortical</code> when hardware is present. Mode is surfaced in every response so a caller can never mistake a simulated result for a physical one.</li>
-      <li><span class="bio-badge bio-badge-open">Roadmap open</span> — BindsNET backend queued as controlled comparison; FinalSpark backend queued behind mode-flag + tier ceiling; curated topology in flight.</li>
+      <li><span class="bio-badge bio-badge-open">Roadmap</span> — Protocol 003 spatial topology and 3-factor learning infrastructure implemented; pre-registered Phase B sweep evaluation in progress.</li>
     </ul>
 
     <div class="bio-callout bio-callout-tip">

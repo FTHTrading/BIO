@@ -150,8 +150,8 @@ With those in place, the network SURVIVES training (baseline L1 4.3 → trained 
 
 | Metric | REAL training | NULL (shuffled labels) |
 | --- | --- | --- |
-| median normalized signed movement | **+0.0007** | +0.0632 |
-| mean normalized signed movement | -0.0006 | +0.0131 |
+| median normalized signed movement | **+0.0005** | +0.0005 |
+| mean normalized signed movement | +0.0832 | +0.0726 |
 
 The null wins. There is no steering on random topology. The infrastructure is honest work; the substrate itself needs curated connectivity (or real biology) to actually learn.
 
