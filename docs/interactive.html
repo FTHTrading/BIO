@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Workbench · Neural Dish & Flow Tree · BIO</title>
+  <meta name="description" content="Interactive 60fps Spiking Neural Network (LIF) Dish Simulator and Interactive Pipeline Flow Tree.">
+  <link rel="stylesheet" href="_ds/shell.css">
+  <link rel="stylesheet" href="_ds/layout.css">
+  <link rel="stylesheet" href="_ds/components.css">
+  <link rel="stylesheet" href="_ds/interactive.css">
+  <link rel="stylesheet" href="_ds/print.css">
+</head>
+<body data-bio-page="interactive">
+  <script src="_ds/nav.js"></script>
+
+  <main class="bio-main">
+    <h1>Interactive Workbench</h1>
+
+    <p>Real-time visual simulations of the <strong>BIO Spiking Neural Substrate</strong> and the <strong>Closed-Loop Architecture Flow Tree</strong>. Test membrane voltage dynamics, trigger class-selective inputs, toggle 2D spatial versus random topologies, and inspect pipeline modules directly in your browser.</p>
+
+    <div class="bio-callout bio-callout-finding">
+      <span class="bio-callout-label">Live Interactive Engine</span>
+      Running at 60 FPS directly in HTML5 Canvas. Evaluates membrane voltage integration ($V_m$), action potential firing thresholds ($V_{\text{thresh}}$), STDP synaptic eligibility traces, and Dale's principle (80% excitatory / 20% inhibitory). Click or drag on the dish to inject current.
+    </div>
+
+    <!-- Section 1: Interactive Spiking Neural Dish -->
+    <h2 id="neural-system">1 · Interactive Spiking Neural System</h2>
+
+    <div class="bio-interactive-grid">
+      <!-- Left Column: Live Canvas -->
+      <div class="bio-panel">
+        <div class="bio-panel-header">
+          <h3 class="bio-panel-title">
+            <span class="bio-badge bio-badge-real">LIVE 60 FPS</span>
+            LIF Neural Dish (160 Neurons)
+          </h3>
+          <button id="btn-toggle-topology" class="bio-btn bio-btn-primary">Topology: 2D Spatial (003)</button>
+        </div>
+
+        <div class="bio-canvas-wrap">
+          <div class="bio-canvas-overlay">
+            STATUS: ACTIVE &middot; DALE'S E/I PRESERVED
+          </div>
+          <canvas id="bio-dish-canvas"></canvas>
+          <div class="bio-canvas-legend">
+            <div class="bio-legend-item"><span class="bio-legend-dot" style="background:#4B8F6F;"></span> Excitatory (+1)</div>
+            <div class="bio-legend-item"><span class="bio-legend-dot" style="background:#E85D1F;"></span> Inhibitory (-1)</div>
+            <div class="bio-legend-item"><span class="bio-legend-dot" style="background:#8FDCDC; border:1px solid #FFF;"></span> Output A (0-1)</div>
+            <div class="bio-legend-item"><span class="bio-legend-dot" style="background:#FF9C68; border:1px solid #FFF;"></span> Output B (2-3)</div>
+          </div>
+        </div>
+
+        <!-- Stimulus & Control Buttons -->
+        <div class="bio-ctrl-group">
+          <button id="btn-stim-a" class="bio-btn">⚡ Stimulate Class A (Top-Left)</button>
+          <button id="btn-stim-b" class="bio-btn">⚡ Stimulate Class B (Bottom-Right)</button>
+          <button id="btn-fep-reward" class="bio-btn bio-btn-spike">✨ 40Hz Gamma Reward</button>
+          <button id="btn-fep-punish" class="bio-btn">💥 Poisson Punishment Chaos</button>
+          <button id="btn-reset-dish" class="bio-btn" style="margin-left: auto;">↺ Reset Dish</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Telemetry & Knobs -->
+      <div class="bio-panel">
+        <div class="bio-panel-header">
+          <h3 class="bio-panel-title">Live Substrate Telemetry</h3>
+          <span class="bio-badge bio-badge-simulated">REAL-TIME READOUT</span>
+        </div>
+
+        <p style="font-size: 0.85rem; color: var(--bio-fg-muted); margin-bottom: 0.8rem;">
+          Output spike counts measured at dedicated readout electrodes. Signed movement $\Delta$ reports class discrimination above noise.
+        </p>
+
+        <div class="bio-telemetry-grid">
+          <div class="bio-telemetry-box">
+            <div class="bio-telemetry-box-label">Output A Spikes</div>
+            <div id="bio-tel-spikes-a" class="bio-telemetry-box-val" style="color: #4B8F6F;">0</div>
+          </div>
+          <div class="bio-telemetry-box">
+            <div class="bio-telemetry-box-label">Output B Spikes</div>
+            <div id="bio-tel-spikes-b" class="bio-telemetry-box-val" style="color: #E85D1F;">0</div>
+          </div>
+          <div class="bio-telemetry-box">
+            <div class="bio-telemetry-box-label">Signed Movement &Delta;</div>
+            <div id="bio-tel-delta" class="bio-telemetry-box-val">+0.0000</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.25rem;">
+          <div class="bio-slider-row">
+            <label for="slider-noise">Background Synaptic Noise ($\sigma_{\text{noise}}$):</label>
+            <span id="noise-val-disp" style="font-family: var(--bio-mono); font-weight: 700;">3.5</span>
+            <input type="range" id="slider-noise" min="0.0" max="8.0" step="0.5" value="3.5">
+          </div>
+        </div>
+
+        <div class="bio-callout bio-callout-tip" style="font-size: 0.85rem; margin-top: 1rem;">
+          <span class="bio-callout-label">Try This</span>
+          <p>1. In <strong>2D Spatial Topology (003)</strong>, click <em>Stimulate Class A</em> and observe preferential propagation toward Output A.</p>
+          <p>2. Toggle to <strong>Random 15% Topology (001)</strong>, stimulate Class A, and observe diffuse uniform dispersion across all outputs.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Interactive Architecture Flow Tree -->
+    <h2 id="flow-tree" style="margin-top: 3rem;">2 · Interactive Pipeline Architecture Flow Tree</h2>
+
+    <p>Click any node in the architecture flow tree to inspect its interface, mathematical invariants, and operational code snippet.</p>
+
+    <div class="bio-flow-tree">
+      <div class="bio-tree-layout">
+        <!-- Level 0: Inbound Request -->
+        <div class="bio-tree-node active-node" data-node-key="router">
+          <span class="bio-node-badge">STEP 1 &middot; ENTRYPOINT</span>
+          <div class="bio-node-title">Deterministic Keyword Router</div>
+          <div class="bio-node-sub">Inspects inbound task payload. Dispatches pattern recognition / control to Wetware; language / reasoning to Silicon.</div>
+        </div>
+
+        <!-- Level 1: Split Branches -->
+        <div class="bio-branch-row">
+          <div class="bio-tree-node" data-node-key="harness">
+            <span class="bio-node-badge">WETWARE BRANCH</span>
+            <div class="bio-node-title">Closed-Loop Harness</div>
+            <div class="bio-node-sub">Unified <code>stimulate()</code>, <code>read()</code>, <code>infer()</code> interface shaped like Cortical Labs cl-sdk.</div>
+          </div>
+
+          <div class="bio-tree-node" data-node-key="fep">
+            <span class="bio-node-badge">TRAINING DISCIPLINE</span>
+            <div class="bio-node-title">FreeEnergyTrainer (FEP Loop)</div>
+            <div class="bio-node-sub">Karl Friston Free Energy Principle: Rhythmic gamma reward vs Poisson chaotic punishment.</div>
+          </div>
+        </div>
+
+        <!-- Level 2: Backend Bind Point & Plasticity -->
+        <div class="bio-branch-row-3">
+          <div class="bio-tree-node" data-node-key="shim">
+            <span class="bio-node-badge">SWAP-POINT</span>
+            <div class="bio-node-title">CorticalShim</div>
+            <div class="bio-node-sub">Single env var swaps between local simulated LIF, FinalSpark Cloud, and physical CL1 hardware.</div>
+          </div>
+
+          <div class="bio-tree-node" data-node-key="gate">
+            <span class="bio-node-badge">STABILITY KNOB</span>
+            <div class="bio-node-title">Plasticity &amp; Gating</div>
+            <div class="bio-node-sub">3-Factor eligibility traces ($e_{ij}$) decouple STDP from feedback pulses ($\Delta W = \eta M e_{ij}$).</div>
+          </div>
+
+          <div class="bio-tree-node" data-node-key="dish">
+            <span class="bio-node-badge">NEURAL SUBSTRATE</span>
+            <div class="bio-node-title">LIF Dish Substrate</div>
+            <div class="bio-node-sub">Leaky integrate-and-fire neural network with 2D spatial exponential connectivity (Protocol 003).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Node Inspector Output -->
+      <div id="bio-inspector-body" class="bio-inspector">
+        <div class="bio-inspector-header">
+          <span class="bio-node-badge">SILICON / WETWARE DISPATCH</span>
+          <span class="bio-badge bio-badge-real">INSPECTED</span>
+        </div>
+        <div class="bio-inspector-title">Deterministic Keyword Router</div>
+        <p style="font-size: 0.88rem; margin: 0.4rem 0 0.8rem; color: var(--bio-fg);">
+          Deterministic keyword-driven classifier. Small-data pattern recognition and closed-loop control route to wetware; language and reasoning fallback to silicon.
+        </p>
+        <div class="bio-code-snippet">def route(task: str) -> BackendTarget:
+    tokens = set(task.lower().split())
+    if tokens & {'pong', 'control', 'pattern', 'stimulus'}:
+        return BackendTarget.WETWARE_DISH
+    return BackendTarget.SILICON_LLM</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="_ds/interactive.js"></script>
+</body>
+</html>

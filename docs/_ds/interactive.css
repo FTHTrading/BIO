@@ -1,0 +1,372 @@
+/**
+ * _ds/interactive.css — Styles for Interactive Neural Dish & Pipeline Flow Tree
+ */
+
+.bio-interactive-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+@media (min-width: 980px) {
+  .bio-interactive-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+/* Glassmorphism Interactive Panel */
+.bio-panel {
+  background: var(--bio-bg-panel);
+  border: 1px solid var(--bio-line-2);
+  border-radius: var(--bio-rad-lg);
+  padding: 1.25rem;
+  box-shadow: var(--bio-shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.bio-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--bio-line);
+}
+
+.bio-panel-title {
+  font-family: var(--bio-heading-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--bio-fg);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Canvas Area */
+.bio-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 520px;
+  background: radial-gradient(circle at center, #121f33 0%, #080f1a 100%);
+  border-radius: var(--bio-rad-md);
+  border: 1px solid var(--bio-line-2);
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+#bio-dish-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.bio-canvas-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(10, 18, 32, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--bio-rad-sm);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: var(--bio-mono);
+  font-size: 0.75rem;
+  color: #8FDCDC;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.bio-canvas-legend {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(10, 18, 32, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--bio-rad-sm);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: var(--bio-ui-sans);
+  font-size: 0.72rem;
+  color: #EEEBE0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.bio-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bio-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Control Bar */
+.bio-ctrl-group {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.bio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--bio-ui-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--bio-rad-md);
+  border: 1px solid var(--bio-line-2);
+  background: var(--bio-bg-panel-2);
+  color: var(--bio-fg);
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  user-select: none;
+}
+
+.bio-btn:hover {
+  background: var(--bio-deep);
+  color: #F7F5EE;
+  border-color: var(--bio-teal);
+  transform: translateY(-1px);
+  box-shadow: var(--bio-shadow-sm);
+}
+
+.bio-btn:active {
+  transform: translateY(0);
+}
+
+.bio-btn-primary {
+  background: var(--bio-teal);
+  color: #F7F5EE;
+  border-color: var(--bio-teal-2);
+}
+
+.bio-btn-primary:hover {
+  background: #1A4142;
+  color: #F7F5EE;
+}
+
+.bio-btn-spike {
+  background: rgba(196, 73, 26, 0.18);
+  color: var(--bio-spike);
+  border-color: var(--bio-spike);
+}
+
+.bio-btn-spike:hover {
+  background: var(--bio-spike);
+  color: #FFF;
+}
+
+.bio-btn-active {
+  background: var(--bio-deep);
+  color: #8FDCDC;
+  border-color: #8FDCDC;
+  box-shadow: 0 0 8px rgba(143, 220, 220, 0.4);
+}
+
+/* Sliders & Toggles */
+.bio-slider-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.6rem 0;
+  font-family: var(--bio-ui-sans);
+  font-size: 0.82rem;
+  color: var(--bio-fg);
+}
+
+.bio-slider-row input[type="range"] {
+  grid-column: 1 / -1;
+  accent-color: var(--bio-teal);
+  width: 100%;
+}
+
+/* Live Telemetry Card */
+.bio-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.bio-telemetry-box {
+  background: var(--bio-bg-panel-2);
+  border: 1px solid var(--bio-line);
+  border-radius: var(--bio-rad-sm);
+  padding: 0.6rem;
+  text-align: center;
+}
+
+.bio-telemetry-box-label {
+  font-family: var(--bio-ui-sans);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--bio-fg-muted);
+  letter-spacing: 0.05em;
+}
+
+.bio-telemetry-box-val {
+  font-family: var(--bio-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--bio-fg);
+  margin-top: 0.2rem;
+}
+
+/* Interactive Flow Tree Styles */
+.bio-flow-tree {
+  position: relative;
+  background: var(--bio-bg-panel);
+  border: 1px solid var(--bio-line-2);
+  border-radius: var(--bio-rad-lg);
+  padding: 1.5rem;
+  box-shadow: var(--bio-shadow-md);
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+
+.bio-tree-layout {
+  min-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.bio-tree-node {
+  background: var(--bio-bg-panel-2);
+  border: 2px solid var(--bio-line-2);
+  border-radius: var(--bio-rad-md);
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  user-select: none;
+}
+
+.bio-tree-node:hover {
+  border-color: var(--bio-teal);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(47, 111, 112, 0.2);
+}
+
+.bio-tree-node.active-node {
+  border-color: #8FDCDC;
+  background: var(--bio-deep);
+  color: #F7F5EE;
+  box-shadow: 0 0 16px rgba(143, 220, 220, 0.4);
+}
+
+.bio-tree-node.active-node .bio-node-title,
+.bio-tree-node.active-node .bio-node-sub {
+  color: #F7F5EE;
+}
+
+.bio-node-badge {
+  font-family: var(--bio-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--bio-rad-sm);
+  background: rgba(47, 111, 112, 0.18);
+  color: var(--bio-teal-2);
+  display: inline-block;
+  margin-bottom: 0.35rem;
+}
+
+.bio-tree-node.active-node .bio-node-badge {
+  background: rgba(143, 220, 220, 0.25);
+  color: #8FDCDC;
+}
+
+.bio-node-title {
+  font-family: var(--bio-heading-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bio-fg);
+  margin-bottom: 0.2rem;
+}
+
+.bio-node-sub {
+  font-family: var(--bio-body-sans);
+  font-size: 0.8rem;
+  color: var(--bio-fg-muted);
+  line-height: 1.35;
+}
+
+/* Tree Branch Connections */
+.bio-branch-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.bio-branch-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* Interactive Inspector Modal/Drawer */
+.bio-inspector {
+  margin-top: 1.25rem;
+  padding: 1.1rem;
+  background: var(--bio-bg-panel-2);
+  border: 1px solid var(--bio-line-2);
+  border-radius: var(--bio-rad-md);
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bio-inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.bio-inspector-title {
+  font-family: var(--bio-ui-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--bio-fg);
+}
+
+.bio-code-snippet {
+  background: #080F1A;
+  color: #8FDCDC;
+  padding: 0.75rem;
+  border-radius: var(--bio-rad-sm);
+  font-family: var(--bio-mono);
+  font-size: 0.8rem;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 0.5rem;
+}

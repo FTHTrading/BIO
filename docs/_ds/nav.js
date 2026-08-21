@@ -13,6 +13,7 @@
     { id: 'status',             href: 'status.html',             label: 'Status · what is real' },
     { id: 'research',           href: 'research.html',           label: 'Research · protocols + data' },
     { id: 'architecture',       href: 'architecture.html',       label: 'Architecture' },
+    { id: 'interactive',        href: 'interactive.html',        label: '⚡ Interactive' },
     { id: 'substrate-finding',  href: 'substrate-finding.html',  label: 'Substrate finding' },
     { id: 'test-discipline',    href: 'test-discipline.html',    label: 'Test discipline' },
     { id: 'landscape',          href: 'landscape.html',          label: 'Landscape' },
