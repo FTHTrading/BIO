@@ -235,9 +235,14 @@ Read the docs first — the working code lives elsewhere:
 git clone https://github.com/FTHTrading/BIO.git
 cd BIO
 
+# run one-click verification (Python syntax, CSV integrity, discipline checks)
+bash scripts/verify.sh
+# Windows PowerShell:
+# .\scripts\verify.ps1
+
 # open the site locally
 python -m http.server -d docs 8000
-# → http://127.0.0.1:8000
+# -> http://127.0.0.1:8000
 ```
 
 ---
