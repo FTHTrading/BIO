@@ -34,5 +34,5 @@ NULL median delta_normalized: +0.0005   mean: +0.0726   std: 0.2735
 REAL median delta_activity:   -30.62   (spikes/trial-window)
 NULL median delta_activity:   -30.53
 ---
-wrote_csv: C:/Users/Kevan/dev/bio-repo/research/data/substrate-finding-10seed-2026-08-10.csv
+wrote_csv: <WORKSPACE_ROOT>/research/data/substrate-finding-10seed-2026-08-10.csv
 finished_at: 2026-08-10T12:10:50Z
