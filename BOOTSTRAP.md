@@ -5,7 +5,7 @@ The empty repo is already created at <https://github.com/FTHTrading/BIO>. This t
 ## One-time push (from this directory)
 
 ```powershell
-cd C:\Users\Kevan\dev\bio-repo
+cd $HOME\dev\bio-repo
 
 git init
 git add .
@@ -29,7 +29,7 @@ Site will publish at **<https://fthtrading.github.io/BIO/>** within ~60 seconds.
 ## Local preview before pushing
 
 ```powershell
-cd C:\Users\Kevan\dev\bio-repo
+cd $HOME\dev\bio-repo
 python -m http.server -d docs 8000
 # → http://127.0.0.1:8000
 ```

@@ -57,7 +57,7 @@ By replacing uniform random wiring with distance-dependent spatial connectivity 
 ## 3 · Protocol Execution
 
 ```bash
-$env:PYTHONPATH="C:\Users\Kevan\dev\ai-agents\wetware\src"
+$env:PYTHONPATH="$env:USERPROFILE\dev\ai-agents\wetware\src"
 python research/scripts/reproduce_curated_topology.py
 ```
 
