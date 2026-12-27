@@ -205,7 +205,7 @@ Full survey: [docs/landscape.html](https://fthtrading.github.io/BIO/landscape.ht
 ```text
 BIO/
 ├── README.md                    ← this file
-├── LICENSE                      ← MIT
+├── LICENSE                      ← All rights reserved
 ├── docs/                        ← GitHub Pages source
 │   ├── index.html
 │   ├── status.html
@@ -251,7 +251,7 @@ python -m http.server -d docs 8000
 
 - **Operator**: UnyKorn LLC (Wyoming), sole active operating entity.
 - **GitHub host**: FTHTrading organization — hosting only, not branding.
-- **License**: MIT. Attribution appreciated but not required.
+- **License**: All rights reserved, see `LICENSE`.
 - **Contact**: via issues on this repository. No email disclosed publicly.
 
 > [!NOTE]

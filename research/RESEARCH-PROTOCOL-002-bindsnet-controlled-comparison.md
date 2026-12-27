@@ -142,4 +142,4 @@ If pursued, this protocol would be renamed at v1.0 to `RESEARCH-PROTOCOL-002 · 
 - Operator: UnyKorn LLC (Wyoming)
 - Protocol drafted in the BIO project session, 2026-08-10
 - Depends on: BindsNET (BSD-3), PyTorch (BSD-style)
-- License: MIT (this protocol + accompanying scripts)
+- License: All rights reserved (this protocol + accompanying scripts)

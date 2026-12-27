@@ -229,4 +229,4 @@ Terminal output byte-identical (modulo timestamps) to [`data/run-log-2026-08-10.
 - Operator: UnyKorn LLC (Wyoming)
 - Protocol drafted and executed in the BIO project session, 2026-08-10
 - Hosted at [github.com/FTHTrading/BIO](https://github.com/FTHTrading/BIO) — FTHTrading is the GitHub organization, not the brand
-- License: MIT (protocol + scripts + data)
+- License: All rights reserved (protocol + scripts + data)

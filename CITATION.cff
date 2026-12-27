@@ -13,7 +13,7 @@ authors:
     address: "Wyoming, USA"
     website: "https://github.com/FTHTrading/BIO"
 type: software
-license: MIT
+license-url: "https://github.com/FTHTrading/BIO/blob/main/LICENSE"
 repository-code: "https://github.com/FTHTrading/BIO"
 url: "https://fthtrading.github.io/BIO/"
 version: "0.1"
@@ -52,4 +52,4 @@ preferred-citation:
     - name: "UnyKorn LLC"
   year: 2026
   url: "https://github.com/FTHTrading/BIO"
-  license: MIT
+  license-url: "https://github.com/FTHTrading/BIO/blob/main/LICENSE"
