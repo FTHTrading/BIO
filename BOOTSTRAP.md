@@ -39,7 +39,7 @@ python -m http.server -d docs 8000
 ```
 bio-repo/
 ├── README.md              ← root landing; colour-coded callouts, TOC, live-site link
-├── LICENSE                ← MIT, © 2026 UnyKorn LLC
+├── LICENSE                ← All rights reserved, © 2026 UnyKorn LLC
 ├── .gitignore             ← excludes local test artifacts + accidental *INTERNAL* drops
 ├── BOOTSTRAP.md           ← this file (safe to delete after push, or leave for future you)
 ├── docs/                  ← GitHub Pages source

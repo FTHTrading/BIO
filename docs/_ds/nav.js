@@ -48,7 +48,7 @@
     <footer class="bio-foot">
       <div class="bio-foot-inner">
         <div>
-          <div>© 2026 <strong>UnyKorn LLC</strong> · MIT licensed</div>
+          <div>© 2026 <strong>UnyKorn LLC</strong> · All rights reserved</div>
           <small>Hosted at <strong>bio.unykorn.ai</strong> · Hosted under FTHTrading GitHub organization.</small>
         </div>
         <div style="text-align: right;">

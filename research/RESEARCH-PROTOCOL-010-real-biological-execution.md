@@ -128,4 +128,4 @@ Do not queue additional biological protocols before v1.0 of this one is publishe
 - Operator: UnyKorn LLC (Wyoming)
 - Protocol drafted 2026-08-10
 - Substrate: real biological (attribution to hardware provider on publication)
-- License: MIT (this protocol)
+- License: All rights reserved (this protocol)
